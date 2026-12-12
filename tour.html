@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>조선사업부 한눈에 둘러보기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Outfit:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+/* VOICE an intern guide talking a job seeker through the yard in plain words, one stop at a time
+   IDEA a steel plate becomes a ship, told as a short cartoon with a hard-hat guide narrating
+   PICTURE a bright daytime cartoon yard: outlined shapes, bouncy motion, drifting clouds, a dialogue bar under the screen
+   COLOUR sky blue, crane yellow, hull navy and antifouling red, HD green for the guide and progress
+   TYPE IBM Plex Sans KR + Outfit 800 for step numerals
+   LAYOUT title band, cartoon screen with dialogue bar, step rail, step card (what/where/production-control), glossary */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(16px,4vw)}
+</style>
+</head>
+<body>
+<header class="topnav"><div class="in">
+  <a class="brand" href="index.html"><svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true"><path d="M1 11 L28 10 Q30 10 29 12 L27 17 L4 17 Q2 17 1 15 Z" fill="#18b85a"/><rect x="3" y="4" width="5" height="7" fill="#e9eef2"/><path d="M11 10.6 Q14 6 17 10.4 Z M18.5 10.3 Q21.5 6 24.5 10.2 Z" fill="#e9eef2"/></svg><span>조선사업부 알아보기<small>H-int 9기 7조</small></span></a>
+  <nav aria-label="사이트 메뉴"><a href="index.html">홈</a><a href="tour.html" aria-current="page">둘러보기</a><a href="test.html">직무 테스트</a><a href="chat.html">도크토크</a><a href="https://blog.naver.com/shipbuildingbu" target="_blank" rel="noopener">블로그 ↗</a></nav>
+</div></header>
+
+<style>
+.band{background:linear-gradient(180deg,#05110c,#0b2236);color:#fff;padding:clamp(28px,4vw,48px) 0 clamp(70px,8vw,96px)}
+.band h1{margin:0 0 8px;font-size:clamp(30px,4.6vw,48px);line-height:1.2;letter-spacing:-.03em;text-wrap:balance}
+.band p{margin:0;max-width:660px;color:rgba(255,255,255,.82)}
+</style>
+<section class="band"><div class="wrap">
+  <h1>조선사업부 한눈에 둘러보기</h1>
+  <p>조선소에 처음 와 본 친구에게 설명하듯, 인턴 가이드가 철판 한 장이 배가 되는 과정을 LNG선 화물창까지 13단계로, 쉬운 말로 안내해 드려요. 단계마다 어느 부서가 일하는지, 생산관리는 무엇을 챙기는지도 함께 볼 수 있어요.</p>
+</div></section>
+
+<style>
+.stagecard{margin-top:clamp(-64px,-6vw,-44px);background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 34px rgba(3,14,10,.2);overflow:hidden}
+.screen{position:relative;background:#bfe6fb;aspect-ratio:960/420;overflow:hidden}
+.screen svg{display:block;width:100%;height:100%}
+.pill{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border-radius:99px;background:#fff;border:3px solid #1b2a3a;color:#1b2a3a;font-weight:700;font-size:clamp(14px,1.8vw,18px);white-space:nowrap;box-shadow:0 4px 0 #1b2a3a}
+.pill b{display:grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:99px;background:#18b85a;color:#fff;font:800 16px/1 Outfit,sans-serif}
+.pill.pop{animation:pillpop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pillpop{from{transform:translateX(-50%) scale(.6);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+@media(max-width:560px){.pill{top:6px;padding:3px 12px 3px 3px;border-width:2px;box-shadow:0 3px 0 #1b2a3a}.pill b{min-width:26px;height:26px;font-size:13px}}
+
+.dialog{display:flex;align-items:flex-start;gap:14px;padding:14px 18px;background:#10202c;color:#fff;min-height:104px}
+.guide{flex:none;width:68px;height:68px;border-radius:50%;background:#e7f5ed;border:3px solid #18b85a;overflow:hidden}
+.guide svg{display:block;width:100%;height:100%}
+.guide .mouth{transform-origin:34px 50px;transform-box:view-box}
+.talking .guide .mouth{animation:talk .18s steps(2) infinite}
+@keyframes talk{50%{transform:scaleY(.3)}}
+.say{flex:1}
+.say b{display:block;font-size:14px;color:#7fd6a3}
+.say p{margin:2px 0 0;font-size:clamp(16px,1.9vw,19px);line-height:1.55;font-weight:500}
+.say p .cur{display:inline-block;width:2px;height:1em;background:#7fd6a3;vertical-align:-2px;margin-left:2px;animation:blink .8s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:560px){.dialog{padding:12px;gap:10px}.guide{width:52px;height:52px}}
+
+.ctrl{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.ctrl button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ctrl button:hover{border-color:var(--brand)}
+.ctrl button.play{background:var(--brand);border-color:var(--brand);color:#fff;min-width:118px}
+.ctrl button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.ctrl .count{margin-left:auto;color:var(--mute);font-size:14px}
+.rail{list-style:none;margin:0;padding:12px 16px 16px;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;border-top:1px solid var(--line)}
+.rail button{width:100%;font:inherit;font-size:13px;line-height:1.3;min-height:66px;padding:8px 2px;justify-content:center;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--mute);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;text-align:center}
+.rail button span{font:800 14px/1 Outfit,sans-serif;color:var(--ink)}
+.rail button em{display:flex;align-items:center;justify-content:center;height:2.6em;font-style:normal;font-size:12.5px;line-height:1.3;white-space:nowrap;letter-spacing:-.02em}
+.rail button.done{border-color:color-mix(in srgb,var(--brand) 45%,var(--line))}
+.rail button.done span{color:var(--brand)}
+.rail button[aria-current=step]{background:var(--brand);border-color:var(--brand);color:#fff}
+.rail button[aria-current=step] span{color:#fff}
+.rail button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media(max-width:860px){.rail{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:480px){.rail{grid-template-columns:repeat(4,minmax(0,1fr))}.ctrl .count{width:100%;margin-left:0}}
+
+.story{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding:22px 22px 24px;border-top:1px solid var(--line)}
+.story h2{margin:0 0 4px;font-size:clamp(22px,2.6vw,28px);line-height:1.3;letter-spacing:-.02em}
+.story .kicker{display:block;font:800 14px/1.4 Outfit,sans-serif;color:var(--brand);letter-spacing:.04em}
+.story .official{display:inline-block;margin-bottom:12px;font-size:14px;color:var(--mute)}
+.story .official b{color:var(--ink)}
+.story p{margin:0}
+.story .src{margin-top:12px;font-size:13px;color:var(--mute)}
+.box{padding:14px 16px;border-radius:14px;background:var(--panel);margin-bottom:12px}
+.box h3{margin:0 0 6px;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.box p{font-size:15px}
+.box.pm{background:var(--tint)}
+.box.pm h3{color:var(--brand2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:15px;font-weight:500;min-height:40px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button:hover{border-color:var(--brand)}
+.chips button[aria-expanded=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.def{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+.def b{display:block}
+.def small{display:block;margin-top:6px;color:var(--mute);font-size:13px}
+@media(max-width:760px){.story{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- cartoon scenes ---------- */
+.o{stroke:#1b2a3a;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.o2{stroke:#1b2a3a;stroke-width:2;stroke-linejoin:round}
+.tag rect{fill:#fff;stroke:#1b2a3a;stroke-width:2.5}
+.tag text{font:700 16px "IBM Plex Sans KR",sans-serif;fill:#1b2a3a}
+.tag.g rect{fill:#18b85a}.tag.g text{fill:#fff}
+.tag.y rect{fill:#ffd257}
+.scene{opacity:0;transform:translateX(36px);transition:opacity .45s,transform .55s cubic-bezier(.22,1,.36,1)}
+.scene.on{opacity:1;transform:none}
+.scene *{transform-box:fill-box}
+.cloud{animation:drift 46s linear infinite}
+@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(1100px)}}
+.bird{animation:fly 14s linear infinite}
+@keyframes fly{from{transform:translate(-80px,0)}50%{transform:translate(500px,-16px)}to{transform:translate(1080px,0)}}
+.bird path{animation:flap .5s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes flap{to{transform:scaleY(.4)}}
+
+.on .pop{animation:pop .55s cubic-bezier(.34,1.56,.64,1) both;transform-origin:50% 50%}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.on .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw var(--dur,2.4s) ease-in-out both}
+@keyframes draw{to{stroke-dashoffset:0}}
+.on .wob{animation:wob 1.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes wob{50%{transform:rotate(-4deg)}}
+.on .hop{animation:hop .9s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-6px)}}
+.on .spark{animation:spark .3s steps(2) infinite}
+@keyframes spark{50%{opacity:.1}}
+/* 1 */
+.on .slidein{animation:slidein .7s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes slidein{from{transform:translateX(260px) rotate(8deg);opacity:0}to{transform:none;opacity:1}}
+.tag.sm text{font-size:14px}
+.on .lin{animation-timing-function:linear}
+/* 2 */
+.on .pG{animation:pg 8s linear var(--w) infinite}
+@keyframes pg{from{transform:translateX(-160px)}to{transform:translateX(1000px)}}
+.on .pR{animation:pr 8s linear var(--w) infinite}
+@keyframes pr{0%,33%{fill:#c8743f}40%,48%{fill:#c3d0db}54%,100%{fill:#e2674c}}
+.pT{font:700 11px "IBM Plex Sans KR",sans-serif;fill:#fff;opacity:0}
+.on .pT{animation:pt 8s linear var(--w) infinite}
+@keyframes pt{0%,78%{opacity:0}82%,100%{opacity:1}}
+.on .heat{animation:heat .7s ease-in-out infinite alternate}
+@keyframes heat{from{opacity:.45}to{opacity:1}}
+.on .pen{animation:pen .6s ease-in-out infinite alternate}
+@keyframes pen{to{transform:translateX(56px)}}
+/* 3 */
+.on .mag{animation:mag 2.2s ease-in-out both}
+@keyframes mag{0%{transform:translate(0,0)}18%{transform:translate(0,-70px)}55%{transform:translate(350px,-70px)}75%,100%{transform:translate(350px,-30px)}}
+.on .magp{animation:out .2s 1.6s forwards}
+.plate3{opacity:0}
+.on .plate3{animation:in .3s 1.6s both}
+.on .gx{animation:gx 3.2s linear 2.2s both}
+@keyframes gx{0%{transform:translateX(0)}34.1%,50%{transform:translateX(150px)}84.1%,100%{transform:translateX(0)}}
+.on .gy{animation:gy 3.2s linear 2.2s both}
+@keyframes gy{0%,34.1%{transform:translateY(0)}50%,84.1%{transform:translateY(70px)}100%{transform:translateY(0)}}
+.spark3{opacity:0}
+.on .spark3{animation:spark .2s steps(2) 2.2s 16 both}
+.on .piece{animation:jump .8s cubic-bezier(.34,1.56,.64,1) 5.5s both}
+@keyframes jump{50%{transform:translate(-6px,-40px)}to{transform:translate(-12px,-18px)}}
+.on .press{animation:press .6s ease-in-out 6s 2 alternate both}
+@keyframes press{to{transform:translateY(46px)}}
+.on .bendflat{animation:out .2s 6.5s both}
+.on .bendcurve{opacity:0;animation:in .2s 6.5s both}
+@keyframes out{to{opacity:0}}@keyframes in{to{opacity:1}}
+/* 4 */
+.on .pl{animation:drop .7s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes drop{from{transform:translateY(-140px);opacity:0}to{transform:none;opacity:1}}
+.on .rib{transform-origin:50% 100%;animation:rise .55s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:none}}
+.on .gdrop{animation:gdrop 1s ease-in-out 2.8s both}
+@keyframes gdrop{from{transform:translateY(-90px)}to{transform:none}}
+.cab{opacity:0}
+.on .cab{transform-origin:50% 0;animation:cab 1s ease-in-out 2.8s both,out .3s 4s forwards}
+@keyframes cab{from{transform:scaleY(.12);opacity:1}to{transform:none;opacity:1}}
+.wsp{opacity:0}
+.on .wsp{animation:spark .25s steps(2) 3.9s 4 both}
+.on .flip{transform-origin:50% 50%;animation:flip 1.2s cubic-bezier(.65,0,.35,1) 5.3s both}
+@keyframes flip{40%{transform:translateY(-40px)}to{transform:translateY(0) rotate(180deg)}}
+.tin{opacity:0}
+.on .tin{animation:tin .7s ease-out 6.6s both}
+@keyframes tin{from{opacity:1;transform:translateX(-520px)}to{opacity:1;transform:none}}
+.on .carry{animation:carry 1.4s ease-in 7.4s both}
+@keyframes carry{to{transform:translateX(780px)}}
+/* 5 */
+.on .dust{animation:spark .3s steps(2) 0s 8 both,out .3s 2.4s forwards}
+.on .blast{animation:spark .3s steps(2) 0s 8 both,out .2s 2.4s forwards}
+.on .bmove{animation:bmove 1.2s ease-in-out 2.6s both}
+@keyframes bmove{to{transform:translateX(470px)}}
+.coat2{transform:scaleX(0)}
+.on .coat2{animation:coat 2s linear 4.4s both}
+@keyframes coat{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.lift{opacity:0}
+.on .lift{animation:in .3s 3.9s both,liftmv 2s linear 4.4s both}
+@keyframes liftmv{from{transform:translateX(0)}to{transform:translateX(220px)}}
+/* 6 */
+.on .jx{animation:jx 3s ease-in-out .4s both}
+@keyframes jx{0%,30%{transform:translateX(var(--sx))}70%,100%{transform:none}}
+.on .jy{animation:jy 3s ease-in-out .4s both}
+@keyframes jy{0%{transform:translateY(var(--dy0))}30%,70%{transform:translateY(var(--dy1))}100%{transform:none}}
+.on .weld{opacity:0;animation:spark .3s steps(2) 3.5s 8 both}
+.on .glow{animation:glow 1.2s ease-in-out 4.4s infinite alternate;opacity:0}
+@keyframes glow{from{opacity:.2}to{opacity:1}}
+/* 7 */
+.on .tx{animation:tx 2.4s ease-in-out both}
+.on .cbl{animation:out .4s calc(var(--t) + 2.5s) forwards}
+.on .ty{animation:ty 2.4s ease-in-out both}
+@keyframes tx{0%,25%{transform:translateX(var(--sx))}70%,100%{transform:none}}
+@keyframes ty{0%{transform:translateY(var(--dy0))}25%,70%{transform:translateY(var(--dy1))}100%{transform:none}}
+/* 8 */
+.on .dhmove{animation:dh 5.2s ease-in-out both}
+@keyframes dh{0%{transform:translate(-330px,-46px)}28%{transform:translate(-210px,-46px)}42%{transform:translate(-210px,-190px)}70%{transform:translate(0,-190px)}88%{transform:translate(0,4px)}92%,100%{transform:none}}
+.on .trans{animation:trans 5.2s ease-in-out both}
+@keyframes trans{0%{transform:translateX(-120px)}28%,100%{transform:none}}
+.on .cable{animation:cable 5.2s both}
+@keyframes cable{0%,36%{opacity:0}40%,88%{opacity:1}94%,100%{opacity:0}}
+.on .scaf{animation:out .4s 1s both}
+/* 9 */
+.on .water,.on .rip{transform-origin:50% 100%;animation:fill 3s ease-in-out .4s both}
+@keyframes fill{from{transform:scaleY(.04)}to{transform:none}}
+.on .rip{transform-origin:50% 50%;animation:ripin 3s ease-in-out .4s both}
+@keyframes ripin{from{transform:translateY(78px)}to{transform:none}}
+.on .float{animation:float 1.4s cubic-bezier(.34,1.56,.64,1) 2.3s both,bob 3s ease-in-out 3.7s infinite}
+@keyframes float{to{transform:translateY(-22px)}}
+@keyframes bob{0%,100%{transform:translateY(-22px)}50%{transform:translateY(-16px)}}
+.on .drop{opacity:0;animation:splash 1.2s ease-out 2.5s both}
+@keyframes splash{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),-46px)}}
+/* 10 */
+.on .win{animation:win .35s both}
+@keyframes win{to{fill:#ffd257}}
+.on .gang{animation:gang 2.4s ease-in-out .6s infinite}
+@keyframes gang{0%{transform:translate(0,0)}100%{transform:translate(-36px,-34px);opacity:0}}
+.on .pal{animation:pal 2.6s ease-in-out .6s both}
+@keyframes pal{from{transform:translateY(-60px)}to{transform:translateY(120px)}}
+/* LNG */
+.pnl{opacity:0}
+.on .pnl{animation:pop .45s cubic-bezier(.34,1.56,.64,1) both}
+.seam,.tbp{opacity:0}
+.on .seam{animation:in .4s 3.4s both}
+.on .tbp{animation:in .4s 4.1s both}
+.memb{transform:scaleX(0)}
+.on .memb{animation:coat 2s linear 4.6s both}
+.welder{opacity:0}
+.on .welder{animation:in .1s 4.6s both,weldmv 2s linear 4.6s both,out .2s 6.7s forwards}
+@keyframes weldmv{from{transform:translateX(0)}to{transform:translateX(598px)}}
+.on .truss{animation:out .6s 7s forwards}
+.duct{opacity:0}
+.on .duct{animation:in .4s 3.2s both}
+/* 11 */
+.on .waves{animation:waves 2.2s linear infinite}
+@keyframes waves{to{transform:translateX(-120px)}}
+.on .sail{animation:sea 3s ease-in-out infinite}
+@keyframes sea{50%{transform:translateY(6px) rotate(.6deg)}}
+.on .chain{transform-origin:50% 0;animation:rise2 1.4s ease-in 1.6s both}
+@keyframes rise2{from{transform:scaleY(0)}to{transform:none}}
+.on .anchor{animation:anc 1.4s ease-in 1.6s both}
+@keyframes anc{from{transform:translateY(-92px)}to{transform:none}}
+.on .spray{stroke-dasharray:8 10;animation:spray .5s linear infinite}
+@keyframes spray{to{stroke-dashoffset:-18}}
+/* 12 */
+.on .mm{animation:pop .55s cubic-bezier(.34,1.56,.64,1) .4s both,out .4s 3.6s forwards}
+.on .away{animation:away 3.4s ease-in 3.8s both}
+@keyframes away{to{transform:translateX(860px)}}
+.on .conf{animation:conf var(--d,2.4s) linear var(--w,0s) infinite}
+@keyframes conf{from{transform:translateY(-40px) rotate(0)}to{transform:translateY(360px) rotate(320deg)}}
+@media (prefers-reduced-motion:reduce){.scene *,.cloud,.bird{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+</style>
+<main class="wrap">
+<section class="stagecard" aria-labelledby="stTitle">
+  <div class="screen">
+    <svg viewBox="0 0 960 420" role="img" aria-labelledby="svgT">
+      <title id="svgT">선박 건조 과정 만화 애니메이션</title>
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc8f2"/><stop offset="1" stop-color="#dff3ff"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa7e3"/><stop offset="1" stop-color="#1f7fbf"/></linearGradient>
+        <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="rgba(255,255,255,.18)"/></pattern>
+        <symbol id="hullS" viewBox="0 0 560 180"><path d="M0 112 L548 112 Q560 112 556 124 Q548 152 520 172 L34 172 Q10 160 0 112 Z" fill="#2f5597"/><path d="M8 148 L552 148 Q544 162 520 172 L34 172 Q16 166 8 148 Z" fill="#e5483d"/><path d="M4 124 H554" stroke="#fff" stroke-width="4"/><g fill="#9fb3c8" class="o2"><rect x="168" y="98" width="72" height="14" rx="4"/><rect x="268" y="98" width="72" height="14" rx="4"/><rect x="368" y="98" width="72" height="14" rx="4"/></g><path d="M498 112 L518 84 L528 112 Z" fill="#fff" class="o2"/><path d="M0 112 L548 112 Q560 112 556 124 Q548 152 520 172 L34 172 Q10 160 0 112 Z" fill="none" class="o"/></symbol>
+        <symbol id="dhS" viewBox="0 0 560 180"><rect x="16" y="60" width="28" height="52" rx="3" fill="#2f5597" class="o2"/><rect x="16" y="68" width="28" height="8" fill="#fff"/><rect x="48" y="40" width="74" height="72" rx="3" fill="#fff" class="o2"/><g fill="#8fd3ff"><rect x="54" y="46" width="9" height="6" rx="1"/><rect x="68" y="46" width="9" height="6" rx="1"/><rect x="82" y="46" width="9" height="6" rx="1"/><rect x="96" y="46" width="9" height="6" rx="1"/><rect x="110" y="46" width="9" height="6" rx="1"/><rect x="54" y="60" width="9" height="6" rx="1"/><rect x="68" y="60" width="9" height="6" rx="1"/><rect x="82" y="60" width="9" height="6" rx="1"/><rect x="96" y="60" width="9" height="6" rx="1"/><rect x="110" y="60" width="9" height="6" rx="1"/><rect x="54" y="74" width="9" height="6" rx="1"/><rect x="68" y="74" width="9" height="6" rx="1"/><rect x="82" y="74" width="9" height="6" rx="1"/><rect x="96" y="74" width="9" height="6" rx="1"/><rect x="110" y="74" width="9" height="6" rx="1"/><rect x="54" y="88" width="9" height="6" rx="1"/><rect x="68" y="88" width="9" height="6" rx="1"/><rect x="82" y="88" width="9" height="6" rx="1"/><rect x="96" y="88" width="9" height="6" rx="1"/><rect x="110" y="88" width="9" height="6" rx="1"/></g><rect x="38" y="26" width="94" height="16" rx="4" fill="#fff" class="o2"/><rect x="44" y="30" width="82" height="6" rx="2" fill="#2f5597"/><path d="M85 26V6M75 12H95" class="o" fill="none"/></symbol>
+        <symbol id="crane" viewBox="0 0 960 420"><rect x="6" y="40" width="18" height="262" fill="#ffb21e" class="o"/><rect x="936" y="40" width="18" height="262" fill="#ffb21e" class="o"/><rect x="0" y="32" width="960" height="26" fill="#ffb21e" class="o"/><path d="M0 45H960" stroke="#1b2a3a" stroke-width="2" stroke-dasharray="14 16"/></symbol>
+        <symbol id="shed" viewBox="0 0 960 420"><rect x="0" y="70" width="960" height="262" fill="#eef3f7"/><path d="M0 70 L20 96 L40 70 L60 96 L80 70 L100 96 L120 70 L140 96 L160 70 L180 96 L200 70 L220 96 L240 70 L260 96 L280 70 L300 96 L320 70 L340 96 L360 70 L380 96 L400 70 L420 96 L440 70 L460 96 L480 70 L500 96 L520 70 L540 96 L560 70 L580 96 L600 70 L620 96 L640 70 L660 96 L680 70 L700 96 L720 70 L740 96 L760 70 L780 96 L800 70 L820 96 L840 70 L860 96 L880 70 L900 96 L920 70 L940 96 L960 70 M0 96 H960" fill="none" stroke="#8a98a6" stroke-width="3"/><path d="M0 70 H960" class="o"/><g fill="#cfe9fa" class="o2"><rect x="60" y="140" width="140" height="30" rx="4"/><rect x="300" y="140" width="140" height="30" rx="4"/><rect x="540" y="140" width="140" height="30" rx="4"/><rect x="780" y="140" width="140" height="30" rx="4"/></g><g fill="#c9d3dc" class="o2"><rect x="0" y="96" width="16" height="236"/><rect x="236" y="96" width="16" height="236"/><rect x="476" y="96" width="16" height="236"/><rect x="716" y="96" width="16" height="236"/><rect x="944" y="96" width="16" height="236"/></g></symbol>
+        <symbol id="trans" viewBox="0 0 124 26"><rect x="2" y="2" width="120" height="12" rx="3" fill="#ffd257" class="o2"/><g fill="#1b2a3a"><circle cx="14" cy="18" r="6"/><circle cx="34" cy="18" r="6"/><circle cx="54" cy="18" r="6"/><circle cx="74" cy="18" r="6"/><circle cx="94" cy="18" r="6"/><circle cx="112" cy="18" r="6"/></g></symbol>
+        <clipPath id="belowBeam"><rect x="0" y="58" width="960" height="362"/></clipPath>
+        <clipPath id="belowBoom"><rect x="0" y="150" width="960" height="270"/></clipPath>
+        <clipPath id="holdClip"><polygon points="180,96 680,96 740,156 740,344 680,404 180,404 120,344 120,156"/></clipPath>
+        <pattern id="corr" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#d7e0e8"/><path d="M0 15 H30 M15 0 V30" stroke="#9fb0c0" stroke-width="5"/><path d="M0 13 H30 M13 0 V30" stroke="#f4f8fb" stroke-width="2"/></pattern>
+        <clipPath id="belowJib"><rect x="0" y="100" width="960" height="320"/></clipPath>
+        <pattern id="floorg" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(27,42,58,.12)"/></pattern>
+        <symbol id="worker" viewBox="0 0 30 46"><circle cx="15" cy="14" r="8" fill="#ffd9b8" class="o2"/><path d="M6 12 Q15 0 24 12 Z" fill="#18b85a" class="o2"/><rect x="7" y="22" width="16" height="16" rx="5" fill="#2f5597" class="o2"/><rect x="8" y="38" width="5" height="7" fill="#1b2a3a"/><rect x="17" y="38" width="5" height="7" fill="#1b2a3a"/></symbol>
+      </defs>
+      <rect width="960" height="420" fill="url(#sky)"/>
+      <circle cx="870" cy="74" r="34" fill="#ffd257" class="o"/>
+      <g fill="#fff" class="o2">
+        <g class="cloud"><path d="M60 92 q-26 0 -26 -18 q0 -18 22 -18 q6 -20 30 -18 q22 2 24 22 q22 -2 22 16 q0 16 -24 16 Z"/></g>
+        <g class="cloud" style="animation-delay:-18s"><path d="M60 140 q-20 0 -20 -14 q0 -14 18 -14 q6 -16 24 -14 q18 2 20 18 q18 -2 18 12 q0 12 -20 12 Z"/></g>
+        <g class="cloud" style="animation-delay:-33s"><path d="M60 62 q-22 0 -22 -14 q0 -14 18 -14 q6 -16 26 -14 q18 2 20 18 q18 0 18 12 q0 12 -20 12 Z"/></g>
+      </g>
+
+      <!-- 1 수주·설계 -->
+      <g class="scene" data-s="1">
+        <rect y="330" width="960" height="90" fill="#d7dde3" class="o"/>
+        <path d="M250 330 L280 300 M690 330 L660 300" class="o" fill="none"/>
+        <rect x="160" y="70" width="600" height="236" rx="16" fill="#2f6fb3" class="o"/>
+        <rect x="160" y="70" width="600" height="236" rx="16" fill="url(#grid)"/>
+        <g fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <path class="draw" style="--len:1300" d="M210 258 L640 258 Q690 258 700 230 L712 196 L200 196 Q196 228 210 258 Z"/>
+          <path class="draw" style="--len:500;--dur:2s" d="M250 196 V128 H318 V196 M240 128 H328 M284 128 V104"/>
+          <path class="draw" style="--len:500;--dur:2.2s" d="M370 196 V182 H460 V196 M480 196 V182 H570 V196"/>
+        </g>
+        <g class="slidein" style="animation-delay:1.8s"><rect x="640" y="120" width="190" height="200" rx="10" fill="#fff" class="o"/><text x="662" y="156" style="font:700 18px 'IBM Plex Sans KR',sans-serif;fill:#1b2a3a">주문서</text><g class="o2" stroke-width="2"><path d="M662 178 H806 M662 202 H790 M662 226 H800 M662 250 H760"/></g><text x="662" y="196" style="font:500 13px 'IBM Plex Sans KR',sans-serif;fill:#566876">선종</text><text x="662" y="220" style="font:500 13px 'IBM Plex Sans KR',sans-serif;fill:#566876">크기</text><text x="662" y="244" style="font:500 13px 'IBM Plex Sans KR',sans-serif;fill:#566876">장비</text></g>
+        <g class="pop" style="animation-delay:2.8s"><circle cx="796" cy="286" r="26" fill="#18b85a" class="o"/><path d="M784 286 l9 9 l15 -18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g class="tag y pop" style="animation-delay:3.4s"><rect x="186" y="270" width="230" height="36" rx="18"/><text x="204" y="294">선주 맞춤 주문 생산!</text></g>
+        <use href="#worker" x="96" y="284" width="30" height="46" class="hop"/>
+      </g>
+
+      <!-- 2 강재 입고·전처리 -->
+      <g class="scene" data-s="2">
+        <use href="#shed" width="960" height="420"/>
+        <rect y="330" width="960" height="90" fill="#cfd6dd" class="o"/>
+        <rect x="10" y="296" width="940" height="8" fill="#5d7488"/>
+        <g fill="#8a98a6" class="o2"><circle cx="40" cy="310" r="7"/><circle cx="100" cy="310" r="7"/><circle cx="160" cy="310" r="7"/><circle cx="220" cy="310" r="7"/><circle cx="280" cy="310" r="7"/><circle cx="340" cy="310" r="7"/><circle cx="400" cy="310" r="7"/><circle cx="460" cy="310" r="7"/><circle cx="520" cy="310" r="7"/><circle cx="580" cy="310" r="7"/><circle cx="640" cy="310" r="7"/><circle cx="700" cy="310" r="7"/><circle cx="760" cy="310" r="7"/><circle cx="820" cy="310" r="7"/><circle cx="880" cy="310" r="7"/><circle cx="940" cy="310" r="7"/></g>
+        <g class="pG" style="--w:0s"><rect class="pR o2" style="--w:0s" x="0" y="280" width="140" height="16" rx="3" fill="#c8743f"/><text class="pT" style="--w:0s" x="14" y="292">3441 · B12</text></g><g class="pG" style="--w:-2.67s"><rect class="pR o2" style="--w:-2.67s" x="0" y="280" width="140" height="16" rx="3" fill="#c8743f"/><text class="pT" style="--w:-2.67s" x="14" y="292">3441 · B12</text></g><g class="pG" style="--w:-5.33s"><rect class="pR o2" style="--w:-5.33s" x="0" y="280" width="140" height="16" rx="3" fill="#c8743f"/><text class="pT" style="--w:-5.33s" x="14" y="292">3441 · B12</text></g>
+        <g><rect x="135" y="200" width="110" height="100" rx="12" fill="#6fa8dc" class="o"/><rect x="135" y="200" width="110" height="22" rx="10" fill="#18b85a" class="o"/><rect x="149" y="236" width="82" height="52" rx="8" fill="#1b2a3a"/><g class="heat" fill="#ff6b4a"><rect x="157" y="246" width="66" height="6" rx="3"/><rect x="157" y="260" width="66" height="6" rx="3"/><rect x="157" y="274" width="66" height="6" rx="3"/></g></g>
+        <g class="tag pop sm" style="animation-delay:0.3s"><rect x="148.0" y="156" width="84" height="32" rx="16"/><text x="162.0" y="177">① 예열</text></g><g><rect x="295" y="200" width="110" height="100" rx="12" fill="#6fa8dc" class="o"/><rect x="295" y="200" width="110" height="22" rx="10" fill="#18b85a" class="o"/><rect x="309" y="236" width="82" height="52" rx="8" fill="#1b2a3a"/><g class="spark" fill="#ffd257"><circle cx="322" cy="256" r="4"/><circle cx="346" cy="246" r="3"/><circle cx="370" cy="264" r="4"/><circle cx="338" cy="276" r="3"/><circle cx="362" cy="280" r="3"/></g></g>
+        <g class="tag pop sm" style="animation-delay:0.8s"><rect x="275.0" y="156" width="150" height="32" rx="16"/><text x="289.0" y="177">② 쇼트 블라스팅</text></g><g><rect x="455" y="200" width="110" height="100" rx="12" fill="#6fa8dc" class="o"/><rect x="455" y="200" width="110" height="22" rx="10" fill="#18b85a" class="o"/><rect x="469" y="236" width="82" height="52" rx="8" fill="#1b2a3a"/><g class="spray" stroke="#ff9d86" stroke-width="3" stroke-linecap="round"><path d="M478 242 L472 284 M500 242 V286 M522 242 L528 284"/></g></g>
+        <g class="tag pop sm" style="animation-delay:1.3s"><rect x="445.0" y="156" width="130" height="32" rx="16"/><text x="459.0" y="177">③ 숍 프라이머</text></g><g><rect x="615" y="200" width="110" height="100" rx="12" fill="#6fa8dc" class="o"/><rect x="615" y="200" width="110" height="22" rx="10" fill="#18b85a" class="o"/><rect x="629" y="236" width="82" height="52" rx="8" fill="#1b2a3a"/><g class="heat" fill="none" stroke="#ffb21e" stroke-width="3" stroke-linecap="round"><path d="M640 284 q6 -10 0 -20 t0 -20"/><path d="M670 284 q6 -10 0 -20 t0 -20"/><path d="M700 284 q6 -10 0 -20 t0 -20"/></g></g>
+        <g class="tag pop sm" style="animation-delay:1.8s"><rect x="630.0" y="156" width="80" height="32" rx="16"/><text x="644.0" y="177">④ 건조</text></g><g><rect x="775" y="200" width="110" height="100" rx="12" fill="#6fa8dc" class="o"/><rect x="775" y="200" width="110" height="22" rx="10" fill="#18b85a" class="o"/><rect x="789" y="236" width="82" height="52" rx="8" fill="#1b2a3a"/><g class="pen"><rect x="800" y="240" width="14" height="30" rx="3" fill="#ffd257"/><path d="M807 270 v12" stroke="#ffd257" stroke-width="3"/></g></g>
+        <g class="tag pop sm" style="animation-delay:2.3s"><rect x="770.0" y="156" width="120" height="32" rx="16"/><text x="784.0" y="177">⑤ 문자 마킹</text></g>
+        <use href="#worker" x="40" y="284" width="30" height="46" class="hop"/>
+        <g class="tag y pop" style="animation-delay:2.9s"><rect x="300" y="346" width="360" height="36" rx="18"/><text x="318" y="370">철판이 한 줄로 쭉 지나가며 손질돼요</text></g>
+      </g>
+
+      <!-- 3 가공 (공장 안) -->
+      <g class="scene" data-s="3">
+        <use href="#shed" width="960" height="420"/>
+        <rect y="330" width="960" height="90" fill="#cfd6dd" class="o"/>
+        <rect x="10" y="112" width="940" height="18" fill="#ffb21e" class="o2"/><text x="24" y="126" style="font:700 12px 'IBM Plex Sans KR',sans-serif;fill:#1b2a3a">천장 크레인</text>
+        <g><rect x="24" y="318" width="150" height="12" fill="#5d7488" class="o2"/><rect x="30" y="306" width="138" height="12" rx="2" fill="#b84a34" class="o2"/><rect x="30" y="294" width="138" height="12" rx="2" fill="#cc5a42" class="o2"/><rect x="30" y="282" width="138" height="12" rx="2" fill="#e2674c" class="o2"/><rect x="30" y="270" width="138" height="12" rx="2" fill="#e2674c" class="o2"/></g>
+        <g class="mag"><rect x="76" y="128" width="46" height="16" rx="3" fill="#1b2a3a"/><path d="M99 144 V238" stroke="#1b2a3a" stroke-width="3"/><rect x="74" y="238" width="50" height="14" rx="3" fill="#5d7488" class="o2"/><rect class="magp o2" x="30" y="256" width="138" height="12" rx="2" fill="#e2674c"/></g>
+        <g><path d="M174 290 L574 290 L574 306 L174 306 Z" fill="#5d7488" class="o2"/><path d="M574 290 L730 200 L730 216 L574 306 Z" fill="#3c4e60" class="o2"/><path d="M190 306 V330 M560 306 V330 M716 216 V300" stroke="#1b2a3a" stroke-width="6"/></g>
+        <g transform="translate(330 200) scale(1 .45) skewX(-38)">
+          <rect x="0" y="0" width="400" height="200" fill="#8a98a6" class="o"/>
+          <g stroke="#6b7a88" stroke-width="4"><path d="M20 0 V200"/><path d="M46 0 V200"/><path d="M72 0 V200"/><path d="M98 0 V200"/><path d="M124 0 V200"/><path d="M150 0 V200"/><path d="M176 0 V200"/><path d="M202 0 V200"/><path d="M228 0 V200"/><path d="M254 0 V200"/><path d="M280 0 V200"/><path d="M306 0 V200"/><path d="M332 0 V200"/><path d="M358 0 V200"/><path d="M384 0 V200"/></g>
+          <g class="plate3"><rect x="12" y="12" width="376" height="176" rx="3" fill="#e2674c" class="o2"/><g fill="none" stroke="rgba(255,255,255,.8)" stroke-width="3" stroke-dasharray="8 7"><path d="M30 120 H150 V176 H30 Z"/><path d="M220 24 H370 V84 H220 Z"/><path d="M190 120 Q280 104 370 124 V176 H190 Z"/></g>
+            <g class="piece"><path class="draw lin" style="--len:440;--dur:3.2s;animation-delay:2.2s" d="M30 25 H180 V95 H30 Z" fill="none" stroke="#ffd257" stroke-width="7"/></g></g>
+          <rect x="-6" y="-14" width="412" height="10" fill="#1b2a3a"/><rect x="-6" y="204" width="412" height="10" fill="#1b2a3a"/>
+          <g class="gx"><rect x="22" y="-24" width="16" height="248" rx="4" fill="#ffb21e" class="o2"/><g class="gy"><rect x="20" y="16" width="20" height="18" rx="3" fill="#1b2a3a"/><circle cx="30" cy="25" r="12" fill="#ffd257" opacity=".6" class="spark3"/><circle cx="30" cy="25" r="6" fill="#fff4c2" class="spark3"/></g></g>
+        </g>
+        <g><rect x="792" y="150" width="18" height="180" fill="#6fa8dc" class="o2"/><rect x="910" y="150" width="18" height="180" fill="#6fa8dc" class="o2"/><rect x="782" y="136" width="156" height="26" rx="6" fill="#6fa8dc" class="o"/><rect class="press o2" x="804" y="162" width="112" height="22" rx="4" fill="#5d7488"/><rect class="bendflat o2" x="808" y="238" width="104" height="12" fill="#e2674c"/><path class="bendcurve" d="M808 252 Q860 214 912 252" fill="none" stroke="#e2674c" stroke-width="12"/><rect x="782" y="256" width="156" height="26" rx="6" fill="#6fa8dc" class="o"/></g>
+        <use href="#worker" x="610" y="284" width="30" height="46" class="hop"/><use href="#worker" x="740" y="284" width="30" height="46" class="hop" style="animation-delay:-.4s"/>
+        <g class="tag sm pop" style="animation-delay:.3s"><rect x="20" y="350" width="196" height="32" rx="16"/><text x="34" y="371">① 적치장에서 꺼내기</text></g>
+        <g class="tag sm pop" style="animation-delay:2.2s"><rect x="300" y="350" width="270" height="32" rx="16"/><text x="314" y="371">② 도면대로 NC 자동 절단</text></g>
+        <g class="tag sm g pop" style="animation-delay:5.8s"><rect x="770" y="350" width="170" height="32" rx="16"/><text x="784" y="371">③ 프레스로 구부리기</text></g>
+      </g>
+
+      <!-- 4 소조립·판넬조립 (공장 안) -->
+      <g class="scene" data-s="4">
+        <use href="#shed" width="960" height="420"/>
+        <rect y="330" width="960" height="90" fill="#cfd6dd" class="o"/>
+        <rect x="10" y="112" width="940" height="18" fill="#ffb21e" class="o2"/><text x="24" y="126" style="font:700 12px 'IBM Plex Sans KR',sans-serif;fill:#1b2a3a">천장 크레인</text>
+        <rect x="460" y="128" width="44" height="16" rx="3" fill="#1b2a3a"/>
+        <rect x="200" y="318" width="560" height="12" fill="#8a98a6" class="o2"/>
+        <path class="cab" d="M482 144 V238" stroke="#1b2a3a" stroke-width="3"/>
+        <g class="carry">
+          <use href="#trans" x="290" y="316" width="380" height="26" preserveAspectRatio="none" class="tin"/>
+          <g class="flip">
+            <rect class="pl o2" x="240" y="298" width="120" height="18" fill="#e2674c"/>
+            <rect class="pl o2" style="animation-delay:.3s" x="360" y="298" width="120" height="18" fill="#e2674c"/>
+            <rect class="pl o2" style="animation-delay:.6s" x="480" y="298" width="120" height="18" fill="#e2674c"/>
+            <rect class="pl o2" style="animation-delay:.9s" x="600" y="298" width="120" height="18" fill="#e2674c"/>
+            <g fill="#f08a70" class="o2"><rect class="rib" style="animation-delay:1.4s" x="250" y="200" width="14" height="98"/><rect class="rib" style="animation-delay:1.6s" x="340" y="200" width="14" height="98"/><rect class="rib" style="animation-delay:1.8s" x="430" y="200" width="14" height="98"/><rect class="rib" style="animation-delay:2s" x="520" y="200" width="14" height="98"/><rect class="rib" style="animation-delay:2.2s" x="610" y="200" width="14" height="98"/><rect class="rib" style="animation-delay:2.4s" x="696" y="200" width="14" height="98"/></g>
+            <rect class="gdrop o2" x="250" y="238" width="460" height="12" fill="#ffad94"/>
+            <g class="pop" style="animation-delay:4.6s" fill="none" stroke-linecap="round"><path d="M280 290 V262 H400" stroke="#1b2a3a" stroke-width="10"/><path d="M280 290 V262 H400" stroke="#ffd257" stroke-width="5"/><path d="M560 290 V214" stroke="#1b2a3a" stroke-width="3"/><path d="M576 290 V214" stroke="#1b2a3a" stroke-width="3"/><path d="M560 230 H576 M560 250 H576 M560 270 H576" stroke="#1b2a3a" stroke-width="3"/></g>
+          </g>
+        </g>
+        <g class="wsp" fill="#ffd257"><circle cx="300" cy="296" r="6"/><circle cx="590" cy="244" r="5"/><circle cx="440" cy="296" r="5"/></g>
+        <use href="#worker" x="164" y="284" width="30" height="46" class="hop"/><use href="#worker" x="770" y="284" width="30" height="46" class="hop" style="animation-delay:-.4s"/>
+        <g class="tag sm pop" style="animation-delay:.8s"><rect x="24" y="350" width="96" height="32" rx="16"/><text x="38" y="371">① 판계</text></g>
+        <g class="tag sm pop" style="animation-delay:2.6s"><rect x="132" y="350" width="182" height="32" rx="16"/><text x="146" y="371">② 뼈대 올려 용접</text></g>
+        <g class="tag sm pop" style="animation-delay:4.6s"><rect x="326" y="350" width="220" height="32" rx="16"/><text x="340" y="371">③ 배관 미리 달기(내업의장)</text></g>
+        <g class="tag sm pop" style="animation-delay:5.4s"><rect x="24" y="386" width="182" height="32" rx="16"/><text x="38" y="407">④ 뒤집기(턴오버)</text></g>
+        <g class="tag sm g pop" style="animation-delay:7.2s"><rect x="218" y="386" width="150" height="32" rx="16"/><text x="232" y="407">⑤ 블록 반출</text></g>
+      </g>
+
+      <!-- 5 선행도장 (블라스팅 셀 → 도장 공장) -->
+      <g class="scene" data-s="5">
+        <use href="#shed" width="960" height="420"/>
+        <rect y="330" width="960" height="90" fill="#cfd6dd" class="o"/>
+        <rect x="30" y="160" width="400" height="170" fill="#5d7488" class="o"/><rect x="46" y="176" width="368" height="154" fill="#8a98a6"/>
+        <rect x="470" y="160" width="460" height="170" fill="#c3d0db" class="o"/><rect x="486" y="176" width="428" height="154" fill="#e6eef4"/>
+        <g class="tag pop sm"><rect x="150" y="120" width="160" height="32" rx="16"/><text x="166" y="141">① 블라스팅 셀</text></g>
+        <g class="tag pop sm" style="animation-delay:2.6s"><rect x="620" y="120" width="150" height="32" rx="16"/><text x="638" y="141">② 도장 공장</text></g>
+        <g class="dust" fill="#e6eef4"><circle cx="90" cy="200" r="6"/><circle cx="380" cy="214" r="7"/><circle cx="120" cy="250" r="5"/><circle cx="360" cy="190" r="5"/><circle cx="250" cy="196" r="6"/></g>
+        <g class="bmove">
+          <path d="M100 222 L320 222 L344 204 L124 204 Z" fill="#f08a70" class="o2"/><rect x="100" y="222" width="220" height="100" fill="#e2674c" class="o2"/><path d="M320 222 L344 204 L344 304 L320 322 Z" fill="#b84a34" class="o2"/>
+          <g class="coat2" style="transform-origin:100px 0;transform-box:view-box"><path d="M100 222 L320 222 L344 204 L124 204 Z" fill="#6fd0a6" class="o2"/><rect x="100" y="222" width="220" height="100" fill="#46b386" class="o2"/><path d="M320 222 L344 204 L344 304 L320 322 Z" fill="#2f8f67" class="o2"/></g>
+          <g fill="none" stroke-linecap="round"><path d="M120 312 V256 H230" stroke="#1b2a3a" stroke-width="10"/><path d="M120 312 V256 H230" stroke="#ffd257" stroke-width="5"/><path d="M280 312 V236 M296 312 V236 M280 256 H296 M280 276 H296 M280 296 H296" stroke="#1b2a3a" stroke-width="3"/></g>
+          <use href="#trans" x="98" y="320" width="250" height="52" class="tin2"/>
+          <g class="spark" fill="#ffd257"><circle class="blast" cx="150" cy="240" r="4"/><circle class="blast" cx="210" cy="280" r="4"/><circle class="blast" cx="270" cy="250" r="4"/></g>
+        </g>
+        <g class="lift"><path d="M540 330 L566 300 L592 330 M540 300 L592 330 M540 330 L592 300" stroke="#1b2a3a" stroke-width="3" fill="none"/><rect x="530" y="292" width="72" height="10" rx="3" fill="#ffb21e" class="o2"/><rect x="530" y="326" width="72" height="8" rx="3" fill="#5d7488"/><use href="#worker" x="552" y="246" width="30" height="46"/><path d="M584 268 L610 262" stroke="#1b2a3a" stroke-width="4" stroke-linecap="round"/><path class="spray" d="M612 262 L630 240 M612 262 L634 262 M612 262 L630 284" stroke="#46b386" stroke-width="3"/></g>
+        <g class="tag pop" style="animation-delay:.4s"><rect x="40" y="346" width="270" height="36" rx="18"/><text x="58" y="370">쇠구슬을 쏴서 표면 다시 처리</text></g>
+        <g class="tag g pop" style="animation-delay:4.2s"><rect x="480" y="346" width="330" height="36" rx="18"/><text x="498" y="370">블록 단계에서 스프레이로 미리 도장</text></g>
+      </g>
+
+      <!-- 6 P.E장 -->
+      <g class="scene" data-s="6">
+        <rect y="330" width="960" height="90" fill="#d7dde3" class="o"/>
+        <rect x="830" y="330" width="130" height="90" fill="#8a98a6" class="o"/><g class="tag sm"><rect x="842" y="372" width="70" height="30" rx="15"/><text x="858" y="392">도크</text></g>
+        <g stroke="#ff8a3d" stroke-width="4" fill="none" stroke-linecap="round"><path d="M262 330 V170 M598 330 V170 M262 220 H598 M262 280 H598"/></g>
+        <g><rect x="280" y="260" width="150" height="70" fill="#46b386" class="o2"/><rect x="430" y="260" width="150" height="70" fill="#46b386" class="o2"/></g>
+        <rect x="640" y="90" width="20" height="240" fill="#ffb21e" class="o"/>
+        <g clip-path="url(#belowJib)"><g class="jx" style="--sx:385px"><g class="jy" style="--dy0:58px;--dy1:-50px"><path d="M355 190 V-200" stroke="#1b2a3a" stroke-width="3"/><rect x="280" y="190" width="150" height="70" fill="#6fd0a6" class="o2"/></g></g></g>
+        <rect x="200" y="86" width="620" height="16" fill="#ffb21e" class="o"/><rect x="760" y="102" width="60" height="30" fill="#5d7488" class="o2"/><rect x="636" y="66" width="28" height="22" rx="3" fill="#2f5597" class="o2"/>
+        <g class="jx" style="--sx:385px"><rect x="336" y="98" width="38" height="12" rx="3" fill="#1b2a3a"/></g>
+        <use href="#trans" x="664" y="318" width="160" height="34"/>
+        <g class="weld" fill="#fff4c2" stroke="#ffb21e" stroke-width="2"><circle cx="300" cy="260" r="7"/><circle cx="410" cy="260" r="7"/><circle cx="430" cy="300" r="6"/></g>
+        <rect class="glow" x="270" y="180" width="320" height="156" rx="10" fill="none" stroke="#18b85a" stroke-width="6"/>
+        <use href="#worker" x="210" y="284" width="30" height="46" class="hop"/><use href="#worker" x="600" y="284" width="30" height="46" class="hop" style="animation-delay:-.3s"/>
+        <g class="tag pop" style="animation-delay:.4s"><rect x="30" y="120" width="214" height="36" rx="18"/><text x="48" y="144">크레인으로 들어 올려</text></g>
+        <g class="tag g pop" style="animation-delay:3.8s"><rect x="30" y="166" width="214" height="36" rx="18"/><text x="48" y="190">합쳐서 더 큰 블록!</text></g>
+        <g class="tag sm pop" style="animation-delay:1s"><rect x="262" y="350" width="190" height="32" rx="16"/><text x="276" y="371">주황 선은 작업 발판</text></g>
+      </g>
+
+      <!-- 7 탑재·도크 -->
+      <g class="scene" data-s="7">
+        <rect y="300" width="960" height="120" fill="#d7dde3" class="o"/><rect x="150" y="300" width="680" height="104" fill="#8a98a6" class="o"/>
+        <rect x="830" y="286" width="18" height="118" fill="#5d7488" class="o2"/>
+        <path d="M186 350 L292 350 L292 392 L206 392 Q190 380 186 350 Z" fill="#46b386" class="o2"/><rect x="292" y="350" width="112" height="42" fill="#46b386" class="o2"/><path d="M180 308 H292 V350 H186 Q180 330 180 308 Z" fill="#5fc49a" class="o2"/>
+        <use href="#crane" width="960" height="420"/>
+        <use href="#trans" x="26" y="288" width="124" height="26"/>
+        <g clip-path="url(#belowBeam)">
+          <g class="tx" style="--t:.3s;--sx:-374px;animation-delay:.3s"><g class="ty" style="--dy0:-104px;--dy1:-150px;animation-delay:.3s"><path class="cbl" d="M460 350 V-300" stroke="#1b2a3a" stroke-width="3"/><rect x="404" y="350" width="112" height="42" fill="#46b386" class="o2"/></g></g>
+          <g class="tx" style="--t:2.8s;--sx:-262px;animation-delay:2.8s"><g class="ty" style="--dy0:-62px;--dy1:-108px;animation-delay:2.8s"><path class="cbl" d="M348 308 V-300" stroke="#1b2a3a" stroke-width="3"/><rect x="292" y="308" width="112" height="42" fill="#5fc49a" class="o2"/></g></g>
+          <g class="tx" style="--t:5.3s;--sx:-486px;animation-delay:5.3s"><g class="ty" style="--dy0:-104px;--dy1:-150px;animation-delay:5.3s"><path class="cbl" d="M572 350 V-300" stroke="#1b2a3a" stroke-width="3"/><rect x="516" y="350" width="112" height="42" fill="#46b386" class="o2"/></g></g>
+        </g>
+        <g class="tx" style="--t:.3s;--sx:-374px;animation-delay:.3s"><rect class="cbl" x="438" y="58" width="44" height="16" rx="3" fill="#1b2a3a"/></g><g class="tx" style="--t:2.8s;--sx:-262px;animation-delay:2.8s"><rect class="cbl" x="326" y="58" width="44" height="16" rx="3" fill="#1b2a3a"/></g><g class="tx" style="--t:5.3s;--sx:-486px;animation-delay:5.3s"><rect class="cbl" x="550" y="58" width="44" height="16" rx="3" fill="#1b2a3a"/></g>
+        <use href="#worker" x="96" y="254" width="30" height="46" class="hop"/><use href="#worker" x="770" y="254" width="30" height="46" class="hop" style="animation-delay:-.5s"/>
+        <g class="tag sm pop" style="animation-delay:.2s"><rect x="20" y="214" width="200" height="32" rx="16"/><text x="34" y="235">트랜스포터로 블록 운반</text></g>
+        <g class="tag pop" style="animation-delay:1.2s"><rect x="320" y="110" width="320" height="36" rx="18"/><text x="338" y="134">골리앗 크레인이 들어서 제자리에</text></g>
+        <g class="tag g pop" style="animation-delay:7.4s"><rect x="320" y="158" width="320" height="36" rx="18"/><text x="338" y="182">하나씩 쌓으면 배가 돼요</text></g>
+        <g class="tag sm pop" style="animation-delay:.6s"><rect x="852" y="246" width="84" height="32" rx="16"/><text x="866" y="267">수문</text></g>
+      </g>
+
+      <!-- 8 선실 탑재 -->
+      <g class="scene" data-s="8">
+        <rect y="300" width="960" height="120" fill="#d7dde3" class="o"/><rect x="140" y="300" width="680" height="104" fill="#8a98a6" class="o"/>
+        <use href="#crane" width="960" height="420"/>
+        <use href="#hullS" x="200" y="220" width="560" height="180"/>
+        <g class="trans"><use href="#trans" x="24" y="286" width="104" height="22"/></g>
+        <g clip-path="url(#belowBeam)"><g class="dhmove"><path class="cable" d="M285 226 V-300" stroke="#1b2a3a" stroke-width="3"/><use href="#dhS" x="200" y="220" width="560" height="180"/><g class="scaf" stroke="#ff8a3d" stroke-width="3" fill="none"><path d="M240 334 V246 M330 334 V246 M240 270 H330 M240 300 H330"/></g></g></g>
+        <g class="tag sm pop" style="animation-delay:.3s"><rect x="20" y="150" width="230" height="32" rx="16"/><text x="34" y="171">총조작업장에서 완성한 선실</text></g>
+        <g class="tag pop" style="animation-delay:2.2s"><rect x="420" y="112" width="320" height="36" rx="18"/><text x="438" y="136">골리앗 크레인으로 배 위에 탑재</text></g>
+        <g class="tag g pop" style="animation-delay:4.9s"><rect x="420" y="160" width="320" height="36" rx="18"/><text x="438" y="184">올린 뒤 배관·케이블 연결(조인트)</text></g>
+      </g>
+
+      <!-- 9 진수 -->
+      <g class="scene" data-s="9">
+        <rect y="300" width="960" height="120" fill="#d7dde3" class="o"/><rect x="140" y="300" width="680" height="104" fill="#8a98a6" class="o"/>
+        <rect x="820" y="280" width="20" height="124" fill="#5d7488" class="o2"/><g class="tag sm"><rect x="790" y="240" width="150" height="32" rx="16"/><text x="804" y="261">수문(도크 게이트)</text></g>
+        <g class="float"><use href="#hullS" x="200" y="220" width="560" height="180"/><use href="#dhS" x="200" y="220" width="560" height="180"/></g>
+        <rect class="water" x="140" y="318" width="680" height="86" fill="#3aa7e3" opacity=".85"/>
+        <path class="rip" d="M140 322 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>
+        <g fill="#bfe6ff" class="o2"><circle class="drop" style="--dx:-30px" cx="220" cy="320" r="6"/><circle class="drop" style="--dx:-10px;animation-delay:2.6s" cx="240" cy="320" r="5"/><circle class="drop" style="--dx:24px" cx="740" cy="320" r="6"/><circle class="drop" style="--dx:40px;animation-delay:2.7s" cx="720" cy="320" r="5"/></g>
+        <use href="#worker" x="60" y="254" width="30" height="46" class="hop"/><use href="#worker" x="96" y="254" width="30" height="46" class="hop" style="animation-delay:-.3s"/>
+        <g class="tag sm pop" style="animation-delay:.4s"><rect x="300" y="150" width="190" height="32" rx="16"/><text x="314" y="171">도크에 물을 채우면…</text></g>
+        <g class="tag y pop" style="animation-delay:2.9s"><rect x="560" y="140" width="150" height="54" rx="27"/><text x="590" y="176" style="font-size:28px">진수!</text></g>
+      </g>
+
+      <!-- 10 안벽 (부두에서 본 모습) -->
+      <g class="scene" data-s="10">
+        <rect y="296" width="960" height="60" fill="url(#sea)"/>
+        <use href="#hullS" x="200" y="182" width="560" height="180"/><use href="#dhS" x="200" y="182" width="560" height="180"/>
+        <g fill="#8fd3ff"><rect class="win" style="animation-delay:0.4s" x="254" y="228" width="9" height="6" rx="1"/><rect class="win" style="animation-delay:0.6s" x="268" y="228" width="9" height="6" rx="1"/><rect class="win" style="animation-delay:0.8s" x="282" y="228" width="9" height="6" rx="1"/><rect class="win" style="animation-delay:1.0s" x="296" y="228" width="9" height="6" rx="1"/><rect class="win" style="animation-delay:1.2s" x="310" y="228" width="9" height="6" rx="1"/><rect class="win" style="animation-delay:1.4s" x="254" y="242" width="9" height="6" rx="1"/><rect class="win" style="animation-delay:1.6s" x="268" y="242" width="9" height="6" rx="1"/><rect class="win" style="animation-delay:1.8s" x="282" y="242" width="9" height="6" rx="1"/><rect class="win" style="animation-delay:2.0s" x="296" y="242" width="9" height="6" rx="1"/><rect class="win" style="animation-delay:2.2s" x="310" y="242" width="9" height="6" rx="1"/><rect class="win" style="animation-delay:2.4s" x="254" y="256" width="9" height="6" rx="1"/><rect class="win" style="animation-delay:2.6s" x="268" y="256" width="9" height="6" rx="1"/><rect class="win" style="animation-delay:2.8s" x="282" y="256" width="9" height="6" rx="1"/><rect class="win" style="animation-delay:3.0s" x="296" y="256" width="9" height="6" rx="1"/><rect class="win" style="animation-delay:3.2s" x="310" y="256" width="9" height="6" rx="1"/><rect class="win" style="animation-delay:3.4s" x="254" y="270" width="9" height="6" rx="1"/><rect class="win" style="animation-delay:3.6s" x="268" y="270" width="9" height="6" rx="1"/><rect class="win" style="animation-delay:3.8s" x="282" y="270" width="9" height="6" rx="1"/><rect class="win" style="animation-delay:4.0s" x="296" y="270" width="9" height="6" rx="1"/><rect class="win" style="animation-delay:4.2s" x="310" y="270" width="9" height="6" rx="1"/></g>
+        <g fill="none" stroke="#1b2a3a" stroke-width="2.5"><path d="M214 296 Q200 320 170 338"/><path d="M744 296 Q770 320 800 338"/></g>
+        
+        <rect x="0" y="340" width="960" height="80" fill="#b8c2cc" class="o"/>
+        <g fill="#1b2a3a"><rect x="300" y="340" width="26" height="30" rx="8"/><rect x="460" y="340" width="26" height="30" rx="8"/><rect x="620" y="340" width="26" height="30" rx="8"/></g>
+        <g fill="#5d7488" class="o2"><rect x="160" y="330" width="20" height="12" rx="4"/><rect x="792" y="330" width="20" height="12" rx="4"/></g>
+        <path d="M540 340 L500 296" stroke="#1b2a3a" stroke-width="6" stroke-linecap="round"/><path d="M540 340 L500 296" stroke="#c9d6df" stroke-width="3" stroke-linecap="round"/>
+        <use href="#worker" x="524" y="292" width="24" height="37" class="gang"/>
+        <g><rect x="880" y="120" width="16" height="222" fill="#ffb21e" class="o"/><path d="M888 128 L660 150" stroke="#1b2a3a" stroke-width="12" stroke-linecap="round"/><path d="M888 128 L660 150" stroke="#ffb21e" stroke-width="7" stroke-linecap="round"/><g clip-path="url(#belowBoom)"><g class="pal"><path d="M672 150 V-200" stroke="#1b2a3a" stroke-width="2.5"/><rect x="652" y="150" width="40" height="24" rx="3" fill="#c8743f" class="o2"/></g></g></g>
+        <g class="tag sm pop" style="animation-delay:.3s"><rect x="20" y="380" width="250" height="32" rx="16"/><text x="34" y="401">밧줄로 묶고(계류) 펜더를 대요</text></g>
+        <g class="tag g pop" style="animation-delay:1.2s"><rect x="356" y="150" width="100" height="36" rx="18"/><text x="374" y="174">마감재</text></g>
+        <g class="tag g pop" style="animation-delay:2s"><rect x="466" y="150" width="84" height="36" rx="18"/><text x="490" y="174">침대</text></g>
+        <g class="tag g pop" style="animation-delay:2.8s"><rect x="356" y="196" width="122" height="36" rx="18"/><text x="374" y="220">주방 장비</text></g>
+        <g class="tag pop" style="animation-delay:3.6s"><rect x="356" y="100" width="250" height="36" rx="18"/><text x="374" y="124">선실이 작은 도시가 돼요</text></g>
+        <g class="bird" fill="none" stroke="#1b2a3a" stroke-width="3" stroke-linecap="round"><path d="M0 90 q8 -8 16 0 q8 -8 16 0"/></g>
+      </g>
+
+      <!-- LNG 화물창 -->
+      <g class="scene" data-s="lng">
+        <rect width="960" height="420" fill="#dfe7ee"/>
+        <polygon points="172,84 688,84 754,150 754,350 688,416 172,416 106,350 106,150" fill="#2f5597" class="o"/>
+        <polygon points="180,96 680,96 740,156 740,344 680,404 180,404 120,344 120,156" fill="#8a98a6" class="o2"/>
+        <g clip-path="url(#holdClip)">
+          <path class="draw" style="--len:9000;--dur:1s;animation-delay:.3s" d="M122 96 V404 M182 96 V404 M242 96 V404 M302 96 V404 M362 96 V404 M422 96 V404 M482 96 V404 M542 96 V404 M602 96 V404 M662 96 V404 M722 96 V404 M120 98 H740 M120 146 H740 M120 194 H740 M120 242 H740 M120 290 H740 M120 338 H740 M120 386 H740 " fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/>
+          <g fill="#e9d8a6" stroke="#b89b5e" stroke-width="1.5"><rect class="pnl" style="animation-delay:1.30s" x="124" y="100" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.30s" x="124" y="148" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.30s" x="124" y="196" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.30s" x="124" y="244" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.30s" x="124" y="292" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.30s" x="124" y="340" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.30s" x="124" y="388" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.44s" x="184" y="100" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.44s" x="184" y="148" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.44s" x="184" y="196" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.44s" x="184" y="244" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.44s" x="184" y="292" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.44s" x="184" y="340" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.44s" x="184" y="388" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.58s" x="244" y="100" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.58s" x="244" y="148" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.58s" x="244" y="196" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.58s" x="244" y="244" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.58s" x="244" y="292" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.58s" x="244" y="340" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.58s" x="244" y="388" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.72s" x="304" y="100" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.72s" x="304" y="148" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.72s" x="304" y="196" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.72s" x="304" y="244" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.72s" x="304" y="292" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.72s" x="304" y="340" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.72s" x="304" y="388" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.86s" x="364" y="100" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.86s" x="364" y="148" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.86s" x="364" y="196" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.86s" x="364" y="244" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.86s" x="364" y="292" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.86s" x="364" y="340" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:1.86s" x="364" y="388" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.00s" x="424" y="100" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.00s" x="424" y="148" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.00s" x="424" y="196" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.00s" x="424" y="244" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.00s" x="424" y="292" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.00s" x="424" y="340" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.00s" x="424" y="388" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.14s" x="484" y="100" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.14s" x="484" y="148" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.14s" x="484" y="196" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.14s" x="484" y="244" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.14s" x="484" y="292" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.14s" x="484" y="340" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.14s" x="484" y="388" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.28s" x="544" y="100" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.28s" x="544" y="148" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.28s" x="544" y="196" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.28s" x="544" y="244" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.28s" x="544" y="292" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.28s" x="544" y="340" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.28s" x="544" y="388" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.42s" x="604" y="100" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.42s" x="604" y="148" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.42s" x="604" y="196" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.42s" x="604" y="244" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.42s" x="604" y="292" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.42s" x="604" y="340" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.42s" x="604" y="388" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.56s" x="664" y="100" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.56s" x="664" y="148" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.56s" x="664" y="196" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.56s" x="664" y="244" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.56s" x="664" y="292" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.56s" x="664" y="340" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.56s" x="664" y="388" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.70s" x="724" y="100" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.70s" x="724" y="148" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.70s" x="724" y="196" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.70s" x="724" y="244" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.70s" x="724" y="292" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.70s" x="724" y="340" width="56" height="44" rx="2"/><rect class="pnl" style="animation-delay:2.70s" x="724" y="388" width="56" height="44" rx="2"/></g>
+          <path class="seam" d="M122 96 V404 M182 96 V404 M242 96 V404 M302 96 V404 M362 96 V404 M422 96 V404 M482 96 V404 M542 96 V404 M602 96 V404 M662 96 V404 M722 96 V404 M120 98 H740 M120 146 H740 M120 194 H740 M120 242 H740 M120 290 H740 M120 338 H740 M120 386 H740 " fill="none" stroke="#ffd257" stroke-width="5"/>
+          <path class="tbp" d="M122 96 V404 M182 96 V404 M242 96 V404 M302 96 V404 M362 96 V404 M422 96 V404 M482 96 V404 M542 96 V404 M602 96 V404 M662 96 V404 M722 96 V404 M120 98 H740 M120 146 H740 M120 194 H740 M120 242 H740 M120 290 H740 M120 338 H740 M120 386 H740 " fill="none" stroke="#d9c08a" stroke-width="10"/>
+          <g class="memb" style="transform-origin:120px 0;transform-box:view-box"><rect x="120" y="96" width="620" height="308" fill="url(#corr)"/></g>
+          <g class="welder"><rect x="120" y="236" width="22" height="34" rx="4" fill="#ffb21e" class="o2"/><circle cx="131" cy="274" r="6" fill="#fff4c2" class="spark"/></g>
+          <path class="truss" d="M150 96 V404 M270 96 V404 M390 96 V404 M510 96 V404 M630 96 V404 M120 136 H740 M120 176 H740 M120 216 H740 M120 256 H740 M120 296 H740 M120 336 H740 M120 376 H740 " fill="none" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g class="pop" style="animation-delay:7.4s"><path d="M650 102 V380 M678 102 V380" stroke="#1b2a3a" stroke-width="10"/><path d="M650 102 V380 M678 102 V380" stroke="#c9d6df" stroke-width="6"/><path d="M650 160 L678 190 M678 220 L650 250 M650 280 L678 310" stroke="#1b2a3a" stroke-width="3"/><rect x="640" y="372" width="48" height="24" rx="5" fill="#2f5597" class="o2"/></g>
+        <g class="duct"><path d="M40 60 Q90 70 150 140" fill="none" stroke="#1b2a3a" stroke-width="18" stroke-linecap="round"/><path d="M40 60 Q90 70 150 140" fill="none" stroke="#c9d6df" stroke-width="12" stroke-linecap="round" stroke-dasharray="4 6"/><rect x="10" y="40" width="44" height="36" rx="6" fill="#6fa8dc" class="o2"/></g>
+        <rect x="764" y="96" width="186" height="308" rx="12" fill="#fff" class="o"/><text x="780" y="122" style="font:700 15px 'IBM Plex Sans KR',sans-serif;fill:#1b2a3a">Mark III 화물창</text>
+        <g class="pop" style="animation-delay:1.0s"><circle cx="782" cy="148" r="10" fill="#18b85a"/><path d="M777 148 l4 4 l7 -8" stroke="#fff" stroke-width="3" fill="none"/></g><text x="800" y="153" style="font:500 14px 'IBM Plex Sans KR',sans-serif;fill:#1b2a3a">① 기준선 마킹</text><g class="pop" style="animation-delay:2.9s"><circle cx="782" cy="186" r="10" fill="#18b85a"/><path d="M777 186 l4 4 l7 -8" stroke="#fff" stroke-width="3" fill="none"/></g><text x="800" y="191" style="font:500 14px 'IBM Plex Sans KR',sans-serif;fill:#1b2a3a">② 보냉 판넬 설치</text><g class="pop" style="animation-delay:3.8s"><circle cx="782" cy="224" r="10" fill="#18b85a"/><path d="M777 224 l4 4 l7 -8" stroke="#fff" stroke-width="3" fill="none"/></g><text x="800" y="229" style="font:500 14px 'IBM Plex Sans KR',sans-serif;fill:#1b2a3a">③ 판넬 잇기 (TPX)</text><g class="pop" style="animation-delay:4.5s"><circle cx="782" cy="262" r="10" fill="#18b85a"/><path d="M777 262 l4 4 l7 -8" stroke="#fff" stroke-width="3" fill="none"/></g><text x="800" y="267" style="font:500 14px 'IBM Plex Sans KR',sans-serif;fill:#1b2a3a">④ TBP 덮기</text><g class="pop" style="animation-delay:6.6s"><circle cx="782" cy="300" r="10" fill="#18b85a"/><path d="M777 300 l4 4 l7 -8" stroke="#fff" stroke-width="3" fill="none"/></g><text x="800" y="305" style="font:500 14px 'IBM Plex Sans KR',sans-serif;fill:#1b2a3a">⑤ 멤브레인 용접</text><g class="pop" style="animation-delay:7.2s"><circle cx="782" cy="338" r="10" fill="#18b85a"/><path d="M777 338 l4 4 l7 -8" stroke="#fff" stroke-width="3" fill="none"/></g><text x="800" y="343" style="font:500 14px 'IBM Plex Sans KR',sans-serif;fill:#1b2a3a">⑥ 트러스 철거</text>
+        <g class="tag sm pop" style="animation-delay:3.4s"><rect x="10" y="84" width="104" height="30" rx="15"/><text x="24" y="104">공조기·덕트</text></g>
+        <g class="tag sm pop" style="animation-delay:7.6s"><rect x="560" y="330" width="130" height="30" rx="15"/><text x="574" y="350">펌프타워(CHS)</text></g>
+        <g class="tag g pop" style="animation-delay:7.9s"><rect x="250" y="226" width="360" height="44" rx="22"/><text x="272" y="255" style="font-size:19px">LNG 화물창 완성! (영하 162℃)</text></g>
+      </g>
+
+      <!-- 11 시운전 -->
+      <g class="scene" data-s="11">
+        <rect y="250" width="960" height="170" fill="url(#sea)"/>
+        <g class="sail"><use href="#hullS" x="120" y="150" width="560" height="180"/><use href="#dhS" x="120" y="150" width="560" height="180"/>
+          <path class="spray" d="M560 258 Q640 170 740 262" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <path class="spray" d="M420 258 Q500 190 590 262" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" style="animation-delay:-.2s"/>
+          <path class="chain" d="M660 284 V376" stroke="#1b2a3a" stroke-width="4"/>
+          <g class="anchor"><path d="M660 376 V398 M648 386 H672 M646 394 Q660 410 674 394" fill="none" stroke="#1b2a3a" stroke-width="4" stroke-linecap="round"/></g>
+        </g>
+        <g class="waves" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M0 330 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 "/><path d="M-60 376 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 "/></g>
+        <path d="M110 302 H20 M110 316 H50" stroke="#fff" stroke-width="4" stroke-linecap="round" class="spray"/>
+        <g class="bird" fill="none" stroke="#1b2a3a" stroke-width="3" stroke-linecap="round"><path d="M0 120 q8 -8 16 0 q8 -8 16 0"/></g>
+        <g><rect x="720" y="84" width="220" height="150" rx="12" fill="#fff" class="o"/><text x="738" y="112" style="font:700 15px 'IBM Plex Sans KR',sans-serif;fill:#1b2a3a">해상 시운전 체크</text>
+          <g class="pop" style="animation-delay:.8s"><circle cx="746" cy="138" r="10" fill="#18b85a"/><path d="M741 138 l4 4 l7 -8" stroke="#fff" stroke-width="3" fill="none"/></g><text x="764" y="143" style="font:500 14px 'IBM Plex Sans KR',sans-serif;fill:#1b2a3a">운항 성능</text>
+          <g class="pop" style="animation-delay:2.2s"><circle cx="746" cy="170" r="10" fill="#18b85a"/><path d="M741 170 l4 4 l7 -8" stroke="#fff" stroke-width="3" fill="none"/></g><text x="764" y="175" style="font:500 14px 'IBM Plex Sans KR',sans-serif;fill:#1b2a3a">앵커 투하·회수</text>
+          <g class="pop" style="animation-delay:3.4s"><circle cx="746" cy="202" r="10" fill="#18b85a"/><path d="M741 202 l4 4 l7 -8" stroke="#fff" stroke-width="3" fill="none"/></g><text x="764" y="207" style="font:500 14px 'IBM Plex Sans KR',sans-serif;fill:#1b2a3a">소화설비 시험</text></g>
+        <g class="tag pop" style="animation-delay:.4s"><rect x="300" y="100" width="250" height="36" rx="18"/><text x="318" y="124">진짜 바다에서 몰아 봐요</text></g>
+      </g>
+
+      <!-- 12 명명식·인도 -->
+      <g class="scene" data-s="12">
+        <rect y="296" width="960" height="60" fill="url(#sea)"/>
+        <g class="away"><use href="#hullS" x="200" y="182" width="560" height="180"/><use href="#dhS" x="200" y="182" width="560" height="180"/>
+          <path d="M206 294 L285 188 L752 290" fill="none" stroke="#1b2a3a" stroke-width="2"/>
+          <g id="flags"></g>
+        </g>
+        <rect x="0" y="340" width="960" height="80" fill="#b8c2cc" class="o"/>
+        <g class="mm2"><path d="M40 340 V300 L110 270 L180 300 V340" fill="#fff" class="o2"/><path d="M40 300 H180" class="o2"/><path d="M110 270 V250" class="o2"/><path d="M110 250 l14 5 l-14 5z" fill="#18b85a"/>
+          <use href="#worker" x="60" y="304" width="24" height="37"/><use href="#worker" x="98" y="304" width="24" height="37"/><use href="#worker" x="136" y="304" width="24" height="37"/></g>
+        <g id="confetti"></g>
+        <g class="mm"><g class="tag y"><rect x="540" y="82" width="180" height="56" rx="28"/><text x="568" y="119" style="font-size:28px">명명식</text></g><g class="tag"><rect x="520" y="148" width="230" height="36" rx="18"/><text x="538" y="172">배에 이름을 붙이는 날</text></g></g>
+        <g class="tag g pop" style="animation-delay:4.4s"><rect x="300" y="96" width="340" height="48" rx="24"/><text x="324" y="128" style="font-size:22px">선주에게 인도, 이제 바다로!</text></g>
+      </g>
+    </svg>
+    <div class="pill" id="pill" aria-hidden="true"><b id="bNum">1</b><span id="bName"></span></div>
+  </div>
+  <div class="dialog" id="dialog">
+    <div class="guide" aria-hidden="true"><svg viewBox="0 0 68 68"><rect width="68" height="68" fill="#e7f5ed"/><path d="M14 68 Q14 50 34 50 Q54 50 54 68 Z" fill="#2f5597" stroke="#1b2a3a" stroke-width="2"/><circle cx="34" cy="36" r="15" fill="#ffd9b8" stroke="#1b2a3a" stroke-width="2"/><path d="M17 32 Q34 8 51 32 Z" fill="#18b85a" stroke="#1b2a3a" stroke-width="2"/><rect x="14" y="30" width="40" height="5" rx="2.5" fill="#18b85a" stroke="#1b2a3a" stroke-width="2"/><circle cx="28" cy="40" r="2" fill="#1b2a3a"/><circle cx="40" cy="40" r="2" fill="#1b2a3a"/><ellipse class="mouth" cx="34" cy="47" rx="4" ry="2.6" fill="#c0392b"/></svg></div>
+    <div class="say"><b>인턴 가이드</b><p id="dText" aria-live="polite"></p></div>
+  </div>
+  <div class="ctrl">
+    <button type="button" id="prev">← 이전</button>
+    <button type="button" class="play" id="play" aria-pressed="false">▶ 자동 재생</button>
+    <button type="button" id="next">다음 →</button>
+    <span class="count" id="count"></span>
+  </div>
+  <ol class="rail" id="rail" aria-label="건조 단계"></ol>
+  <div class="story">
+    <div>
+      <span class="kicker" id="stNum"></span>
+      <h2 id="stTitle"></h2>
+      <span class="official">현장에서는 <b id="stOff"></b>라고 불러요</span>
+      <p id="stText"></p>
+      <p class="src" id="stSrc"></p>
+    </div>
+    <div>
+      <div class="box" id="deptBox"><h3>🏭 이 단계를 담당하는 부서</h3><p id="stDept"></p></div>
+      <div class="box pm" id="pmBox"><h3>📋 생산관리는 여기서</h3><p id="stPm"></p></div>
+      <div class="box"><h3>💬 알아두면 좋은 용어</h3><div class="chips" id="chips"></div><div class="def" id="def" hidden></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.gloss{padding:56px 0 64px}
+.gloss h2{margin:0 0 6px;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em}
+.gloss .lead{margin:0 0 18px;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.tools input{flex:1 1 260px;font:inherit;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tools input:focus-visible{outline:3px solid var(--brand);outline-offset:1px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:inherit;font-size:15px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.term{padding:16px 16px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);scroll-margin-top:90px}
+.term h3{margin:0;font-size:18px;line-height:1.35}
+.term h3 em{display:block;font-style:normal;font-size:13px;font-weight:500;color:var(--mute)}
+.term p{margin:8px 0 0;font-size:15px}
+.term .tag{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:10px;font-size:13px;color:var(--mute)}
+.term .tag button{font:inherit;font-size:13px;padding:0;border:0;background:none;color:var(--brand);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.term.hl{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
+.dl{margin:8px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.55}
+.dl li{position:relative;padding-left:14px;margin-top:3px}
+.dl li::before{content:"";position:absolute;left:2px;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--brand)}
+.def .dl{margin:6px 0 0}
+.empty{color:var(--mute)}
+.note{margin-top:18px;font-size:14px;color:var(--mute)}
+</style>
+<section class="gloss" aria-labelledby="gT">
+  <h2 id="gT">현장 용어 사전</h2>
+  <div class="tools">
+    <input id="q" type="search" placeholder="용어 검색 (예: 턴오버, P.E)" aria-label="용어 검색">
+    <div class="tabs" id="tabs" role="group" aria-label="묶음별 보기"></div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <p class="note">부서와 현장에 따라 쓰는 말이 조금씩 다를 수 있어요.</p>
+</section>
+</main>
+
+<footer class="sitefoot"><div class="in">
+  <nav aria-label="하단 메뉴"><a href="index.html">홈</a><a href="tour.html">둘러보기</a><a href="test.html">직무 테스트</a><a href="chat.html">도크토크</a><a href="https://blog.naver.com/shipbuildingbu" target="_blank" rel="noopener">블로그 ↗</a></nav>
+  <p>H-int 9기 7조가 만든 HD현대중공업 조선사업부 소개 사이트예요.</p>
+  <p>공식 채용 일정과 자격요건은 HD현대 채용 홈페이지에서 확인해 주세요.</p>
+</div></footer>
+
+<script src="terms.js"></script>
+<script src="steps.js"></script>
+<script>
+const STEPS=window.SHIP_STEPS||[];
+const TERMS=(window.SHIP_TERMS&&window.SHIP_TERMS.T)||[], GROUPS=(window.SHIP_TERMS&&window.SHIP_TERMS.GROUPS)||[];
+const byT=Object.fromEntries(TERMS.map(x=>[x.t,x]));
+const dlist=x=>Array.isArray(x.d)?x.d:[x.d];
+const dtext=x=>dlist(x).join(' ');
+const dl=x=>`<ul class="dl">${dlist(x).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;
+const $=id=>document.getElementById(id);
+const scenes=[...document.querySelectorAll('.scene')];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DUR=8600;let cur=0,timer=null,typer=null,playing=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const RAIL=[['수주','설계'],['강재 입고','전처리'],['가공'],['소조립','판넬조립'],['선행의장','선행도장'],['P.E'],['탑재','도크'],['선실','탑재'],['진수'],['안벽'],['LNG','화물창'],['시운전'],['명명식','인도']];
+$('rail').innerHTML=STEPS.map((s,i)=>`<li><button type="button" data-i="${i}" title="${esc(s.n)}"${s.lng?' class="lng"':''}><span>${String(i+1).padStart(2,'0')}</span><em>${RAIL[i].map(esc).join('<br>')}</em></button></li>`).join('');
+$('rail').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stop();go(+b.dataset.i)}});
+
+(()=>{const f=$('flags'),c=$('confetti'),cols=['#18b85a','#ffd257','#ffffff','#e5483d','#4fb3ff'];let h='';
+ for(let i=0;i<9;i++){const x=214+i*8.6,y=284-i*11.4;h+=`<path d="M${x} ${y} l8 1 l-6 9z" fill="${cols[i%5]}" stroke="#1b2a3a" stroke-width="1"/>`}
+ for(let i=0;i<14;i++){const x=296+i*32,y=190+i*7;h+=`<path d="M${x} ${y} l10 2 l-7 10z" fill="${cols[i%5]}" stroke="#1b2a3a" stroke-width="1"/>`}
+ f.innerHTML=h;let k='';
+ for(let i=0;i<36;i++){const x=(i*61)%940+10,d=(2+((i*7)%10)/6).toFixed(2),w=(-((i*13)%20)/8).toFixed(2);k+=`<rect class="conf" style="--d:${d}s;--w:${w}s" x="${x}" y="0" width="8" height="13" rx="2" fill="${cols[i%5]}" stroke="#1b2a3a" stroke-width="1"/>`}
+ c.innerHTML=k})();
+
+function type(text){clearInterval(typer);const p=$('dText'),d=$('dialog');
+ if(RM){p.textContent=text;return}
+ let i=0;d.classList.add('talking');p.innerHTML='<span class="cur"></span>';
+ typer=setInterval(()=>{i+=2;p.innerHTML=esc(text.slice(0,i))+'<span class="cur"></span>';if(i>=text.length){clearInterval(typer);p.textContent=text;d.classList.remove('talking')}},45)}
+
+function showDef(t,btn){const d=$('def'),x=byT[t];const closing=!d.hidden&&d.dataset.t===t;
+ document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-expanded',String(b===btn&&!closing)));
+ if(closing){d.hidden=true;d.dataset.t='';return}
+ d.dataset.t=t;d.hidden=false;d.innerHTML=x?`<b>${esc(x.t)}${x.en?` <span style="font-weight:500;color:var(--mute)">${esc(x.en)}</span>`:''}</b>${dl(x)}<small><a href="#term-${encodeURIComponent(x.t)}" data-jump="${esc(x.t)}">용어 사전에서 보기</a></small>`:esc(t)}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showDef(b.dataset.t,b)});
+$('def').addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(a){e.preventDefault();jump(a.dataset.jump)}});
+
+function go(i){cur=(i+STEPS.length)%STEPS.length;const s=STEPS[cur];
+ scenes.forEach((g,k)=>{g.classList.remove('on');if(k===cur){void g.getBBox();requestAnimationFrame(()=>g.classList.add('on'))}});
+ const pill=$('pill');pill.classList.remove('pop');void pill.offsetWidth;pill.classList.add('pop');
+ $('bNum').textContent=cur+1;$('bName').textContent=s.p;
+ type(s.say);
+ $('stNum').textContent=(s.lng?'LNG선 특별 단계 · ':'')+`STEP ${String(cur+1).padStart(2,'0')} / ${STEPS.length}`;$('stTitle').textContent=s.p;$('stOff').textContent=s.n;$('stText').textContent=s.t;$('stSrc').textContent='출처: '+s.s;
+ $('deptBox').hidden=!s.dept;$('stDept').textContent=s.dept||'';$('pmBox').hidden=!s.pm;$('stPm').textContent=s.pm||'';
+ $('count').textContent=`${cur+1} / ${STEPS.length} 단계`;
+ $('chips').innerHTML=s.k.filter(t=>byT[t]).map(t=>`<button type="button" data-t="${esc(t)}" aria-expanded="false">${esc(t)}</button>`).join('');
+ $('def').hidden=true;$('def').dataset.t='';
+ document.querySelectorAll('#rail button').forEach((b,k)=>{b.classList.toggle('done',k<cur);if(k===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ if(playing){clearTimeout(timer);timer=setTimeout(()=>{if(cur<STEPS.length-1)go(cur+1);else stop()},DUR)}}
+function play(){playing=true;$('play').textContent='❚❚ 일시정지';$('play').setAttribute('aria-pressed','true');go(cur===STEPS.length-1?0:cur)}
+function stop(){playing=false;clearTimeout(timer);$('play').textContent='▶ 자동 재생';$('play').setAttribute('aria-pressed','false')}
+$('play').onclick=()=>playing?stop():play();
+$('prev').onclick=()=>{stop();go(cur-1)};
+$('next').onclick=()=>{stop();go(cur+1)};
+document.addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='ArrowRight'){stop();go(cur+1)}if(e.key==='ArrowLeft'){stop();go(cur-1)}});
+
+let grp='all';
+$('tabs').innerHTML=[['all','전체'],...GROUPS].map(([k,l])=>`<button type="button" data-g="${k}" aria-pressed="${k==='all'}">${esc(l)}</button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;grp=b.dataset.g;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});
+$('q').addEventListener('input',render);
+function render(){const q=$('q').value.trim().toLowerCase().replace(/\s/g,'');
+ const list=TERMS.filter(x=>(grp==='all'||x.g===grp)&&(!q||(x.t+(x.en||'')+dtext(x)).toLowerCase().replace(/\s/g,'').includes(q)));
+ $('cards').innerHTML=list.length?list.map(x=>`<article class="term" id="term-${encodeURIComponent(x.t)}"><h3>${esc(x.t)}${x.en?`<em>${esc(x.en)}</em>`:''}</h3>${dl(x)}<div class="tag">${x.st?`<button type="button" data-st="${x.st}">${x.st}단계 ${esc(STEPS[x.st-1].p)} 보기</button>`:''}</div></article>`).join(''):'<p class="empty">찾는 용어가 아직 없어요. 노션에 정리되는 대로 추가할게요.</p>'}
+$('cards').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){stop();go(+b.dataset.st-1);document.querySelector('.stagecard').scrollIntoView({behavior:'smooth',block:'start'})}});
+function jump(t){$('q').value='';grp='all';$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.g==='all')));render();
+ const el=document.getElementById('term-'+encodeURIComponent(t));if(el){el.classList.add('hl');el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>el.classList.remove('hl'),2200)}}
+render();
+{const h=decodeURIComponent(location.hash||'');const m=h.match(/^#step-(\d+)$/);go(m?Math.min(Math.max(+m[1]-1,0),STEPS.length-1):0);if(m)setTimeout(()=>document.querySelector('.stagecard').scrollIntoView({block:'start'}),50);const tm=h.match(/^#term-(.+)$/);if(tm)setTimeout(()=>jump(tm[1]),80);}
+if(!RM){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){play();io.disconnect()}},{threshold:.5});io.observe(document.querySelector('.screen'))}
+</script>
+</body>
+</html>

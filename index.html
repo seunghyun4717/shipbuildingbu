@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>조선사업부 알아보기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Outfit:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+/* VOICE friendly front door for job seekers, a different hour from the test's night voyage
+   IDEA the real Ulsan yard at night, seen from the air
+   PICTURE the company's own photo of a container ship at the quay under goliath cranes, darkened at the top for the title
+   COLOUR the photo's night navy, crane orange and hull blue, HD green for actions
+   TYPE IBM Plex Sans KR + Outfit 800 for numerals
+   LAYOUT nav, scene hero with centred title, four choice cards overlapping the scene edge, how-it-connects strip, footer */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(16px,4vw)}
+</style>
+</head>
+<body>
+<header class="topnav"><div class="in">
+  <a class="brand" href="index.html"><svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true"><path d="M1 11 L28 10 Q30 10 29 12 L27 17 L4 17 Q2 17 1 15 Z" fill="#18b85a"/><rect x="3" y="4" width="5" height="7" fill="#e9eef2"/><path d="M11 10.6 Q14 6 17 10.4 Z M18.5 10.3 Q21.5 6 24.5 10.2 Z" fill="#e9eef2"/></svg><span>조선사업부 알아보기<small>H-int 9기 7조</small></span></a>
+  <nav aria-label="사이트 메뉴"><a href="index.html" aria-current="page">홈</a><a href="tour.html">둘러보기</a><a href="test.html">직무 테스트</a><a href="chat.html">도크토크</a><a href="https://blog.naver.com/shipbuildingbu" target="_blank" rel="noopener">블로그 ↗</a></nav>
+</div></header>
+
+<style>
+.hero{position:relative;background:#0a1626;color:#fff;text-align:center;overflow:hidden;min-height:clamp(520px,58vw,640px)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 60%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,22,.82) 0%,rgba(4,10,22,.55) 34%,rgba(4,10,22,.08) 62%,rgba(4,10,22,.25) 100%)}
+.hero .txt{position:relative;z-index:1;padding:clamp(48px,7vw,84px) max(16px,4vw) 0;max-width:820px;margin:0 auto}
+.hero h1{margin:0 0 14px;font-size:clamp(30px,5vw,52px);line-height:1.18;letter-spacing:-.03em;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.hero p{margin:0 auto;max-width:540px;color:rgba(255,255,255,.9);font-size:clamp(16px,1.8vw,19px);text-shadow:0 1px 10px rgba(0,0,0,.65)}
+.hero .credit{position:absolute;right:max(16px,4vw);bottom:clamp(88px,8vw,100px);z-index:1;margin:0;max-width:none;font-size:12px;color:rgba(255,255,255,.7)}
+@media(max-width:600px){.hero img{object-position:28% 60%}}
+</style>
+<section class="hero">
+  <img src="hero.jpg" alt="밤의 HD현대중공업 울산 조선소 안벽에 정박한 대형 컨테이너선과 골리앗 크레인">
+  <div class="txt">
+    <h1>HD현대중공업 조선사업부,<br>어디서부터 알아볼까요?</h1>
+    <p>조선사업부 인턴들이 취준생의 눈높이로 준비했어요.<br>궁금한 방향을 골라 출발해 보세요.</p>
+  </div>
+  <p class="credit">사진: HD현대중공업 홈페이지</p>
+</section>
+
+<style>
+.choices{position:relative;z-index:2;margin-top:clamp(-80px,-6vw,-40px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:min(1780px,100vw - 2*max(16px,1.5vw));margin-inline:auto}
+.choices{margin-left:50%;transform:translateX(-50%)}
+.choice{display:flex;flex-direction:column;gap:10px;padding:26px 24px 22px;border-radius:18px;background:var(--bg);border:1px solid var(--line);box-shadow:0 14px 34px rgba(3,14,10,.22);color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s}
+.choice:hover{transform:translateY(-3px);border-color:var(--brand)}
+.choice:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.choice .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--tint)}
+.choice h2{margin:4px 0 0;font-size:clamp(22px,2.6vw,28px);line-height:1.25;letter-spacing:-.02em}
+.choice p{margin:0;color:var(--mute)}
+.choice .sub{margin-top:-6px;font-weight:700;color:var(--brand)}
+.meta{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.meta li{font-size:14px;border:1px solid var(--line);border-radius:99px;padding:3px 11px}
+.meta li.soon{border-color:#f2b705;color:light-dark(#8a6400,#f2c94c)}
+.go{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;color:var(--brand);font-size:17px}
+.go i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;font-style:normal;font-size:20px;flex:none}
+@media(max-width:1100px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.choices{grid-template-columns:minmax(0,1fr)}}
+main{padding-bottom:64px}
+</style>
+<main class="wrap">
+  <div class="choices">
+    <a class="choice" href="tour.html">
+      <span class="ic"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 17 H26 L23 24 H5 Z" fill="var(--brand)"/><rect x="7" y="9" width="6" height="8" fill="none" stroke="var(--brand)" stroke-width="2.2"/><path d="M15 17 V4 M15 4 H24 M22 4 V9" stroke="var(--brand)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>
+      <h2>조선사업부 한눈에 둘러보기</h2>
+      <span class="sub">취준생을 위한 현장 가이드</span>
+      <p>철판 한 장이 바다를 항해하는 배가 되기까지.<br>LNG선을 예시로, 13단계 건조 과정을 애니메이션으로 따라가며 현장 용어도 함께 알아봐요.</p>
+      <ul class="meta"><li>13단계 건조 과정</li><li>현장 용어 사전</li></ul>
+      <span class="go">둘러보러 가기 <i>→</i></span>
+    </a>
+    <a class="choice" href="test.html">
+      <span class="ic"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="var(--brand)" stroke-width="2.4"/><path d="M14 6 L17 14 L14 22 L11 14 Z" fill="var(--brand)"/><circle cx="14" cy="14" r="2" fill="var(--bg)"/></svg></span>
+      <h2>나에게 맞는 직무 찾기</h2>
+      <span class="sub">직무 성향 테스트</span>
+      <p>평소 나의 모습에 대한 질문에 답하면, 조선사업부 16개 직무 중 나와 가장 잘 맞는 직무 3개를 알려 드려요.</p>
+      <ul class="meta"><li>질문 24개 · 약 3분</li><li>16개 직무</li><li>유형 코드와 Top 3</li></ul>
+      <span class="go">테스트 시작하기 <i>→</i></span>
+    </a>
+    <a class="choice" href="chat.html">
+      <span class="ic"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 6 Q4 3 7 3 L21 3 Q24 3 24 6 L24 16 Q24 19 21 19 L12 19 L6 24 L7 19 Q4 19 4 16 Z" fill="none" stroke="var(--brand)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="9.5" cy="11" r="1.7" fill="var(--brand)"/><circle cx="14" cy="11" r="1.7" fill="var(--brand)"/><circle cx="18.5" cy="11" r="1.7" fill="var(--brand)"/></svg></span>
+      <h2>도크토크</h2>
+      <span class="sub">취준생 Q&amp;A 챗봇</span>
+      <p>취준생 지인들에게 받은 질문은 인턴들이 직접 쓴 답변으로, 그 밖의 질문은 팀이 정리한 자료에서 찾아 답해 드려요.</p>
+      <ul class="meta"><li>직무 · 근무환경 · 채용 준비</li></ul>
+      <span class="go">질문하러 가기 <i>→</i></span>
+    </a>
+    <a class="choice" href="https://blog.naver.com/shipbuildingbu" target="_blank" rel="noopener">
+      <span class="ic"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="3" width="16" height="22" rx="2.5" fill="none" stroke="var(--brand)" stroke-width="2.4"/><path d="M8.5 9h7M8.5 13.5h7M8.5 18h4" stroke="var(--brand)" stroke-width="2.4" stroke-linecap="round"/><path d="M18.5 21.5 L24.5 11 L26.6 12.3 L20.6 22.8 L18 23.8 Z" fill="var(--brand)"/></svg></span>
+      <h2>조선사업부 블로그</h2>
+      <span class="sub">인턴들의 현장 이야기</span>
+      <p>인턴들이 현장에서 직접 보고 배운 조선사업부 이야기를 글로 연재하고 있어요.</p>
+      <ul class="meta"><li>네이버 블로그</li><li>현장 이야기 연재</li></ul>
+      <span class="go">블로그 보러 가기 <i>↗</i></span>
+    </a>
+  </div>
+
+</main>
+
+<footer class="sitefoot"><div class="in">
+  <nav aria-label="하단 메뉴"><a href="index.html">홈</a><a href="tour.html">둘러보기</a><a href="test.html">직무 테스트</a><a href="chat.html">도크토크</a><a href="https://blog.naver.com/shipbuildingbu" target="_blank" rel="noopener">블로그 ↗</a></nav>
+  <p>H-int 9기 7조가 만든 HD현대중공업 조선사업부 소개 사이트예요.</p>
+  <p>공식 채용 일정과 자격요건은 HD현대 채용 홈페이지에서 확인해 주세요.</p>
+</div></footer>
+</body>
+</html>

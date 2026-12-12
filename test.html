@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HD현대중공업 직무 찾기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Outfit:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+/* VOICE everyday: a friendly self-test for students, with a shipyard's sturdiness
+   IDEA a ship built block by block in a dry dock; each answer is one block lifted by the gantry crane
+   PICTURE a night voyage: an LNG carrier leaves the Ulsan yard quay and sails toward a lighthouse marked 'your job', one step per answer
+   COLOUR white ground, HD green leading, sea blue, crane yellow; axis colours green/blue/ochre/slate
+   TYPE Outfit 800 for type codes + IBM Plex Sans KR
+   LAYOUT title on top, scene band full width, then one calm column for question or result; phone stacks the same */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1620);--ink:light-dark(#10202c,#e8eef3);--mute:light-dark(#566876,#9fb0bd);--line:light-dark(#d9e0e6,#2a3b4a);--panel:light-dark(#f2f5f8,#132231);--sea:light-dark(#1f6fb2,#1d5f99);--sea2:light-dark(#5b9bd1,#3a7fb8);--sky:light-dark(#eaf3fa,#0f1d2a);--steel:light-dark(#2b3a46,#3c4f5f);--hull:#b8312a;--crane:#f2b705;--brand:light-dark(#00873e,#22b35e);--brand2:light-dark(#005a33,#7fd6a3);--tint:light-dark(#e7f5ed,#10291d);--a1:#00873e;--a2:#1f6fb2;--a3:#c98a00;--a4:#5d6f7d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(16px,4vw)}
+.hero{position:relative;color:#fff;text-align:center;min-height:min(78svh,640px);display:grid;place-items:center;padding-block:clamp(56px,9vw,110px);background:linear-gradient(180deg,rgba(4,18,13,.72) 0%,rgba(4,18,13,.45) 45%,rgba(4,18,13,.85) 100%),radial-gradient(120% 90% at 70% 30%,#1d4a39 0%,#0a2219 55%,#05110c 100%)}
+.hero[hidden]{display:none}
+.hero h1{color:#fff;font-size:clamp(30px,5vw,54px);line-height:1.22;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero .lead{margin:0 auto 32px;color:rgba(255,255,255,.88);font-size:clamp(16px,1.8vw,19px);max-width:560px;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.btn.big{min-height:60px;padding:0 44px;font-size:19px;border-radius:99px;background:#18b85a;box-shadow:0 8px 24px rgba(24,184,90,.35)}
+.btn.big:hover{background:#13a24e;filter:none}
+.hero .small{display:block;margin-top:14px;font-size:14px;color:rgba(255,255,255,.75)}
+.steps{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps li{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px 20px;text-align:center}
+.steps .n{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;font:800 18px/1 Outfit,sans-serif;margin-bottom:10px}
+.steps h3{margin:0 0 6px;font-size:18px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+#v-start .sec{text-align:center}
+#v-start .jobs{justify-content:center}
+.stage{position:relative;height:clamp(176px,22vw,230px);background:#06150f;overflow:hidden}
+.stage svg{display:block;width:100%;height:100%}
+#vship{transition:transform .7s cubic-bezier(.3,.7,.3,1)}
+#vtrail{transition:width .7s cubic-bezier(.3,.7,.3,1)}
+.noanim #vship,.noanim #vtrail{transition:none}
+.bob{animation:bob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-1.5px) rotate(-.6deg)}}
+.ports{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:space-between;align-items:flex-end;padding-inline:max(12px,2vw);pointer-events:none}
+.port{display:flex;flex-direction:column;line-height:1.25;padding:6px 12px;border-radius:10px;background:rgba(4,14,22,.62);border:1px solid rgba(255,255,255,.14);color:#fff}
+.port small{font-size:12px;color:rgba(255,255,255,.65)}
+.port b{font-size:14px;font-weight:700}
+.port.to{text-align:right}
+.port.to small{color:#7fe0a6}
+main{padding-block:40px 56px}
+.view[hidden],.stage[hidden]{display:none}
+.btn{appearance:none;border:0;border-radius:10px;min-height:48px;padding:0 22px;font:700 16px/1 inherit;font-family:inherit;cursor:pointer;background:var(--brand);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,.lk button:focus-visible,.ghost:focus-visible{outline:3px solid var(--brand2);outline-offset:3px}
+.ghost{appearance:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;min-height:44px;padding:0 16px;font:500 15px/1 inherit;font-family:inherit;cursor:pointer}
+.ghost:hover{background:var(--panel)}
+.ghost:disabled{opacity:.4;cursor:default}
+.jobs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.jobs span{font-size:14px;border:1px solid var(--line);border-radius:99px;padding:4px 12px}
+h2.sec{font-size:20px;margin:34px 0 4px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--mute);font-size:15px}
+.bar{height:6px;background:var(--panel);border-radius:9px;overflow:hidden;margin:10px 0 26px}
+.bar i{display:block;height:100%;background:var(--brand);transition:width .3s}
+.q{font-size:clamp(22px,3vw,30px);line-height:1.35;letter-spacing:-.01em;margin:0 0 28px;min-height:2.7em;text-wrap:balance}
+.lk{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px}
+.lk .end{font-size:15px;font-weight:700}
+.lk .end.no{color:var(--a4)}
+.lk .end.yes{color:var(--brand)}
+.dots{display:flex;justify-content:space-between;align-items:center;gap:6px;max-width:460px;width:100%;margin:0 auto}
+.lk button{appearance:none;border-radius:50%;border:3px solid var(--k);background:transparent;cursor:pointer;padding:0;flex:none;transition:background .15s,transform .15s}
+.lk button:hover,.lk button.on{background:var(--k)}
+.lk button:active{transform:scale(.94)}
+.s0,.s4{width:60px;height:60px}.s1,.s3{width:48px;height:48px}.s2{width:38px;height:38px}
+.s0,.s1{--k:var(--a4)}.s2{--k:var(--line)}.s3,.s4{--k:var(--brand)}
+.lab{display:none}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:30px;color:var(--mute);font-size:14px;gap:12px;flex-wrap:wrap}
+.code{font:800 clamp(56px,11vw,96px)/1 Outfit,sans-serif;letter-spacing:.02em;margin:0}
+.legend{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
+.legend b{font:800 18px/1 Outfit,sans-serif;margin-right:4px}
+.nick{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:10px 0 6px}
+.desc{margin:0;color:var(--mute);max-width:640px}
+.res-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 40px;align-items:start}
+.meter{margin-bottom:16px}
+.meter .row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px;gap:8px}
+.meter .row b{color:var(--c)}
+.track{position:relative;height:12px;border-radius:9px;background:var(--panel);overflow:hidden}
+.track i{position:absolute;top:0;bottom:0;background:var(--c);border-radius:9px}
+.track:after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.card.first{border:2px solid var(--brand)}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h3{margin:0;font-size:21px}
+.pct{font:800 26px/1 Outfit,sans-serif;color:var(--brand);white-space:nowrap}
+.tag{font-size:13px;color:var(--mute);margin:4px 0 10px}
+.one{margin:0 0 10px;font-weight:500}
+.card ul{margin:0 0 10px;padding-left:18px;font-size:15px}
+.card li{margin-bottom:3px}
+.pf{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px;margin:0}
+.rank{display:grid;gap:6px;margin-top:8px}
+.rk{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.2em;align-items:center;gap:10px;font-size:15px}
+.rk .t{background:var(--panel);height:10px;border-radius:9px;overflow:hidden}
+.rk .t i{display:block;height:100%;background:var(--a4);opacity:.55;border-radius:9px}
+.rk.top .t i{background:var(--brand);opacity:1}
+.rk .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.cross{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;padding:18px 20px;border-radius:14px;background:var(--tint);text-align:center}
+.cross p{margin:0;font-weight:500}
+.card .ask{display:inline-block;margin-top:10px;color:var(--brand);font-weight:700;font-size:15px;text-decoration:none}
+.card .ask:hover{text-decoration:underline}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:20px 32px}
+footer p{margin:0 0 4px}
+@media(max-width:600px){.stage{height:214px}.port{padding:4px 10px}.port small{font-size:11px}.port b{font-size:13px}.lg{display:none}}
+@media(max-width:700px){.res-top{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.hero br{display:none}.hero{min-height:520px}}
+@media(max-width:520px){.lk{grid-template-columns:1fr}.lk .end{display:none}.lab{display:flex;justify-content:space-between;font-size:14px;font-weight:700;max-width:460px;margin:8px auto 0}.lab span:first-child{color:var(--a4)}.lab span:last-child{color:var(--brand)}.s0,.s4{width:52px;height:52px}.s1,.s3{width:42px;height:42px}.s2{width:34px;height:34px}.rk{grid-template-columns:7.5em minmax(0,1fr) 3em;font-size:14px}}
+@media(prefers-reduced-motion:reduce){#vship,#vtrail,.bar i{transition:none}.bob{animation:none}}
+</style>
+</head>
+<body>
+<header class="topnav"><div class="in">
+  <a class="brand" href="index.html"><svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true"><path d="M1 11 L28 10 Q30 10 29 12 L27 17 L4 17 Q2 17 1 15 Z" fill="#18b85a"/><rect x="3" y="4" width="5" height="7" fill="#e9eef2"/><path d="M11 10.6 Q14 6 17 10.4 Z M18.5 10.3 Q21.5 6 24.5 10.2 Z" fill="#e9eef2"/></svg><span>조선사업부 알아보기<small>H-int 9기 7조</small></span></a>
+  <nav aria-label="사이트 메뉴"><a href="index.html">홈</a><a href="tour.html">둘러보기</a><a href="test.html" aria-current="page">직무 테스트</a><a href="chat.html">도크토크</a><a href="https://blog.naver.com/shipbuildingbu" target="_blank" rel="noopener">블로그 ↗</a></nav>
+</div></header>
+<header class="hero" id="hero">
+  <div class="wrap">
+    <h1>HD현대중공업 조선사업부에서<br>나에게 맞는 직무는 무엇일까?</h1>
+    <p class="lead">평소 나의 모습을 떠올리며 질문에 답해 보세요.<br>3분이면 나와 잘 맞는 직무를 알 수 있어요.</p>
+    <button class="btn big" id="go" type="button">검사 시작하기</button>
+    <span class="small">질문 24개 · 약 3분</span>
+  </div>
+</header>
+
+<div class="stage" id="stage" aria-hidden="true"><svg id="ship"></svg><div class="ports"><span class="port"><small>출항</small><b><span class="lg">HD현대중공업 </span>울산 조선소</b></span><span class="port to"><small>목적지</small><b>나에게 맞는 직무</b></span></div></div>
+
+<main class="wrap">
+  <section id="v-start" class="view">
+    <ol class="steps">
+      <li><span class="n">1</span><h3>질문에 답하기</h3><p>정답은 없어요. 평소의 나와 가까운 쪽을 솔직하게 골라 주세요.</p></li>
+      <li><span class="n">2</span><h3>내 유형 확인하기</h3><p>네 가지 기준으로 나만의 유형 코드가 나와요.</p></li>
+      <li><span class="n">3</span><h3>직무 알아보기</h3><p>나와 잘 맞는 직무 3개와 그 직무가 하는 일을 보여 드려요.</p></li>
+    </ol>
+    <h2 class="sec">이런 직무 중에서 찾아 드려요</h2>
+    <div class="jobs" id="joblist"></div>
+    <div class="cross"><p>직무 이름만 봐서는 감이 안 온다면, 인턴들에게 먼저 물어보세요.</p><a class="ghost" href="chat.html">도크토크 열기</a></div>
+  </section>
+
+  <section id="v-quiz" class="view" hidden>
+    <div class="qtop"><span id="qnum">1 / 24</span></div>
+    <div class="bar"><i id="qbar" style="width:0"></i></div>
+    <p class="q" id="qtext" aria-live="polite"></p>
+    <div class="lk">
+      <span class="end no">아니다</span>
+      <div class="dots" id="dots"></div>
+      <span class="end yes">그렇다</span>
+    </div>
+    <div class="lab"><span>아니다</span><span>그렇다</span></div>
+    <div class="qfoot">
+      <button class="ghost" id="back" type="button">이전 문항</button>
+      <span>정답은 없어요. 평소의 나에 가깝게 골라 주세요.</span>
+    </div>
+  </section>
+
+  <section id="v-result" class="view" hidden>
+    <div class="res-top">
+      <div>
+        <p class="code" id="rcode"></p>
+        <ul class="legend" id="rlegend"></ul>
+        <p class="nick" id="rnick"></p>
+        <p class="desc" id="rdesc"></p>
+      </div>
+      <div id="meters"></div>
+    </div>
+    <h2 class="sec">나와 가장 가까운 직무 Top 3</h2>
+    <p class="note" style="margin-top:0">적합도는 네 영역 점수와 각 직무 프로필 사이의 거리로 계산했어요.</p>
+    <div class="cards" id="top3"></div>
+    <h2 class="sec">16개 직무 전체 적합도</h2>
+    <div class="rank" id="rank"></div>
+    <div class="acts">
+      <a class="btn" id="askbot" href="chat.html">도크토크에게 물어보기</a>
+      <button class="ghost" id="again" type="button">다시 해 보기</button>
+      <button class="ghost" id="copy" type="button">결과 텍스트 복사</button>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap sitefoot">
+  <nav aria-label="하단 메뉴"><a href="index.html">홈</a><a href="tour.html">둘러보기</a><a href="test.html">직무 테스트</a><a href="chat.html">도크토크</a><a href="https://blog.naver.com/shipbuildingbu" target="_blank" rel="noopener">블로그 ↗</a></nav>
+  <p>직무 내용 출처: HD현대 2026년 하반기 신입사원 채용 직무소개 (생산지원은 2026년 상반기 공고)</p>
+  <p>H-int 9기 7조가 만든 성향 테스트로, HD현대중공업의 공식 적성검사가 아닌 재미로 보는 테스트예요.</p>
+</footer>
+
+<script src="jobs.js"></script>
+<script>
+{
+const AX=[
+ {pos:'F',neg:'O',pe:'Field',ne:'Office',pl:'현장형',nl:'사무형',c:'var(--a1)',name:'일하는 곳',pd:'현장에서 직접 보고 움직이며',nd:'자료와 화면 앞에서 깊이 집중하며',ex:'직접 보고 움직일 때 vs 자료 앞에서 집중할 때'},
+ {pos:'T',neg:'P',pe:'Tech',ne:'People',pl:'사물·데이터',nl:'사람·관계',c:'var(--a2)',name:'관심 대상',pd:'숫자와 사물을 다루고',nd:'사람과 관계를 다루고',ex:'숫자·기계·시스템 vs 사람·소통·조율'},
+ {pos:'S',neg:'C',pe:'System',ne:'Challenge',pl:'체계형',nl:'도전형',c:'var(--a3)',name:'일하는 방식',pd:'정해진 체계와 계획 안에서',nd:'새로운 방법을 시도하며',ex:'계획과 규칙대로 vs 변화와 새로운 시도'},
+ {pos:'D',neg:'B',pe:'Detail',ne:'Big picture',pl:'디테일',nl:'큰 그림',c:'var(--a4)',name:'시야',pd:'작은 차이까지 꼼꼼하게 챙길 때',nd:'전체 흐름과 방향을 그릴 때',ex:'정확함과 꼼꼼함 vs 흐름과 전략'}
+];
+const Q=[
+ ['여행을 가면 숙소에 머물기보다 직접 돌아다니며 구경하는 게 좋다.',0,1],
+ ['사람을 만나는 시간보다 혼자 무언가를 분석하거나 만드는 시간이 더 즐겁다.',1,1],
+ ['여행 갈 때는 시간 단위로 일정표를 짜야 마음이 놓인다.',2,1],
+ ['단체 사진을 보면 누가 눈을 감았는지 제일 먼저 찾아낸다.',3,1],
+ ['하루 종일 카페에 앉아 노트북으로 일하는 날이 편하다.',0,-1],
+ ['친구들 사이에 갈등이 생기면 내가 나서서 중재하는 편이다.',1,-1],
+ ['계획이 틀어지면 오히려 새로운 방법을 찾는 게 재미있다.',2,-1],
+ ['세부 사항보다 전체 방향을 먼저 잡아야 일이 손에 잡힌다.',3,-1],
+ ['설명서를 읽기보다 직접 만져 보면서 익히는 편이다.',0,1],
+ ['새 전자기기를 사면 기능과 사양부터 꼼꼼히 살펴본다.',1,1],
+ ['정해진 규칙과 순서를 지킬 때 일이 더 잘 풀린다.',2,1],
+ ['과제를 낼 때 오타 하나까지 다시 확인해야 마음이 편하다.',3,1],
+ ['몸을 움직이는 일보다 자리에 앉아 집중하는 일이 더 잘 맞는다.',0,-1],
+ ['처음 만난 사람과도 금방 대화를 이어 갈 수 있다.',1,-1],
+ ['늘 가던 식당보다 처음 보는 가게에 들어가 보는 편이다.',2,-1],
+ ['영화를 보고 나면 장면 하나하나보다 전체 줄거리와 메시지가 기억에 남는다.',3,-1],
+ ['땀 흘리며 무언가를 완성하고 나면 뿌듯함이 크다.',0,1],
+ ['엑셀이나 숫자로 깔끔하게 정리된 자료를 보면 기분이 좋다.',1,1],
+ ['할 일 목록을 만들고 하나씩 지워 나가는 게 좋다.',2,1],
+ ['정확하지 않은 숫자는 그냥 넘어가기 어렵다.',3,1],
+ ['이곳저곳 돌아다니기보다 한 공간에서 꾸준히 일하는 게 편하다.',0,-1],
+ ['모임에서 다 같이 즐길 거리를 기획하는 역할을 자주 맡는다.',1,-1],
+ ['새로 나온 앱이나 서비스는 남들보다 먼저 써 보는 편이다.',2,-1],
+ ['일을 시작하기 전에 "왜 하는지"와 큰 그림부터 정리하는 편이다.',3,-1]
+];
+const J=window.SHIP_JOBS.map(x=>[x.name,x.group,x.loc,x.w,x.sum,x.tasks,x.name==='생산지원'?x.req+' (2026 상반기 공고)':x.req]);
+const JID=window.SHIP_JOBS.map(x=>x.id);
+const askHref=j=>'chat.html#job-'+JID[J.indexOf(j)];
+const NICK={FTSD:'현장의 정비 장인',FTSB:'야드 시스템 운영가',FTCD:'현장 문제 해결사',FTCB:'스마트 야드 개척자',FPSD:'현장 안전 지휘관',FPSB:'도크의 든든한 살림꾼',FPCD:'현장 소통 해결사',FPCB:'현장의 중재자',OTSD:'도면 위의 정밀가',OTSB:'공정 전략가',OTCD:'신기술 엔지니어',OTCB:'미래 항로 설계자',OPSD:'원칙 있는 조율자',OPSB:'파트너십 관리자',OPCD:'섬세한 커뮤니케이터',OPCB:'아이디어 메신저'};
+const COLS=['var(--a1)','var(--a2)','var(--a3)','var(--a4)'];
+const $=id=>document.getElementById(id);
+let S={view:'start',i:0,ans:[]};
+
+// night voyage: the ship advances one step per answer
+let VP=0;
+const geo=()=>{const svg=$('ship'),W=svg.clientWidth,H=svg.clientHeight,sc=Math.min(.95,Math.max(.55,W/1150)),hw=100*sc,x0=Math.max(64,W*.1),x1=W-Math.max(58,W*.08),wl=Math.round(H*.6);const b=x1-hw-16;return {W,H,sc,hw,x0,x1,wl,tr:wl+Math.round(H*.12),a:x0+hw*.9,b,te:b+hw}};
+const shipSVG=()=>{
+  // membrane-type LNG carrier: trunk deck, four cargo domes, piping, aft accommodation
+  const hull='M-100 -19 L94 -23 Q104 -23.5 103 -18 L98 -5 Q105 -2 100 3 L-90 4 Q-99 4 -100 -2 Z';
+  let domes='',vents='',seams='';
+  [-44,-8,28,64].forEach(x=>{domes+=`<path d="M${x-7} -31 Q${x} -38 ${x+7} -31 Z" fill="#f4f7f9"/><rect x="${x-1}" y="-41" width="2" height="4" fill="#cfd8de"/>`;vents+=`<rect x="${x+9}" y="-44" width="1" height="13" fill="#9aa7b1"/>`});
+  [-26,10,46].forEach(x=>{seams+=`<rect x="${x}" y="-31" width=".8" height="9" fill="#aab6be"/>`});
+  let lights='';for(let x=-50;x<90;x+=26){lights+=`<circle cx="${x}" cy="-36" r="8" fill="url(#vglow)"/>`}
+  let win='';for(let row=0;row<5;row++)for(let c=0;c<4;c++)win+=`<rect x="${-85+c*4.6}" y="${-46+row*5.4}" width="2.8" height="2" fill="${(row+c)%3?'#ffd98a':'#6d7f8c'}"/>`;
+  let refl='';for(let k=0;k<10;k++){const x=-78+k*18;refl+=`<rect x="${x}" y="${8+(k%3)*3}" width="${6+(k%4)*2}" height="1.2" rx=".6" fill="#ffd27a" opacity=".35"/>`}
+  return `<g class="bob">
+   ${refl}
+   <path d="M-104 3 q-18 3 -40 1 M-104 7 q-26 4 -58 2" stroke="#d6ecf8" stroke-opacity=".45" stroke-width="1.5" fill="none"/>
+   <path d="M98 -1 q8 4 2 8 q-6 -2 -14 -1" fill="#e8f4fb" opacity=".7"/>
+   ${lights}
+   <path d="M-60 -21 L86 -24 L90 -22 L90 -31 L-58 -31 Z" fill="#dfe5e9"/>
+   <rect x="-58" y="-31.6" width="148" height="1.4" fill="#f7f9fa"/>
+   ${seams}
+   <rect x="-58" y="-34" width="146" height=".9" fill="#8f9ca6"/><rect x="-58" y="-35.6" width="146" height=".7" fill="#b9c3ca"/>
+   ${domes}${vents}
+   <g fill="#c9d1d6"><rect x="6" y="-44" width="10" height="13"/><path d="M11 -44 L24 -52 L25 -50 L13 -42 Z"/></g><rect x="7" y="-42" width="8" height="2" fill="#ffd98a"/>
+   <path d="${hull}" fill="#123f63"/>
+   <path d="M-100 -19 L94 -23 Q104 -23.5 103 -18 L102.4 -16 L-100 -14 Z" fill="#2a74ad" opacity=".55"/>
+   <clipPath id="vhull"><path d="${hull}"/></clipPath>
+   <g clip-path="url(#vhull)"><rect x="-110" y="-4.6" width="220" height="1.3" fill="#e9eef2"/><rect x="-110" y="-3.3" width="220" height="10" fill="#a32b25"/></g>
+   <rect x="-98" y="-46" width="7" height="27" fill="#2b3a46"/><rect x="-98" y="-46" width="7" height="4" fill="#b8312a"/>
+   <rect x="-89" y="-50" width="22" height="31" fill="#e9eef2"/>
+   <rect x="-93" y="-55" width="30" height="5.5" fill="#f4f7f9"/><rect x="-92" y="-54" width="28" height="2" fill="#9fd3f5" opacity=".8"/>
+   ${win}
+   <rect x="-79" y="-66" width="1.4" height="11" fill="#cfd8de"/><circle cx="-78.3" cy="-66.5" r="1.4" fill="#fff"/>
+   <circle cx="-63.5" cy="-52.5" r="1.3" fill="#3ddc84"/>
+   <path d="M88 -24 L97 -24.6 L97 -27 L88 -27 Z" fill="#dfe5e9"/>
+   <rect x="94" y="-42" width="1.2" height="16" fill="#cfd8de"/><circle cx="94.6" cy="-42.6" r="1.4" fill="#fff"/>
+  </g>`;
+};
+const voyage=()=>{
+  const svg=$('ship'),G=geo(),{W,H,x0,x1,wl,tr,a,b,te}=G;
+  if(!W||!H)return;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const hz=Math.round(H*.42);
+  let r=7,stars='';
+  for(let k=0;k<Math.round(W/9);k++){r=r*16807%2147483647;const x=r%W;r=r*16807%2147483647;const y=r%Math.max(1,hz-8);r=r*16807%2147483647;stars+=`<circle cx="${x}" cy="${y}" r="${r%3===0?1.2:.7}" fill="#fff" opacity="${.2+(r%50)/100}"/>`}
+  let waves='';
+  for(let k=0;k<Math.round(W/60);k++){const x=k*60+(k%2)*26,y=hz+8+(k%5)*((H-hz-20)/5);waves+=`<path d="M${x} ${y} q8 -2.6 16 0 t16 0" fill="none" stroke="#4b8fc4" stroke-width="1.2" opacity=".28"/>`}
+  let buoys='';
+  for(const q of[6,12,18]){const x=x0+(te-x0)*q/24;buoys+=`<g class="buoy" data-q="${q}" transform="translate(${x} ${tr})"><circle r="10" fill="#18b85a" opacity="0"/><path d="M-4 3 L-2.5 -7 L2.5 -7 L4 3 Z" fill="#d8dee3"/><rect x="-3" y="-4" width="6" height="2" fill="#b8312a"/><circle cy="-9" r="2.2" fill="#f2c94c"/></g>`}
+  // departure: shipyard quay with a goliath crane
+  const qx=x0+8,cs=Math.min(1,Math.max(.6,W/1100));
+  const yard=`<rect x="0" y="${wl-6}" width="${qx}" height="${H-wl+6}" fill="#13232c"/><rect x="0" y="${wl-7}" width="${qx}" height="2" fill="#f2b705" opacity=".6"/>
+   <g transform="translate(${Math.max(8,qx-118*cs)} ${wl-7}) scale(${cs})"><rect x="0" y="-92" width="6" height="92" fill="#d9542b"/><rect x="104" y="-92" width="6" height="92" fill="#d9542b"/><rect x="-8" y="-100" width="126" height="10" fill="#e8663a"/><rect x="40" y="-98" width="22" height="7" fill="#f2b705"/><rect x="50" y="-90" width="1.2" height="40" fill="#9aa7b1"/>${[10,40,70,100].map(x=>`<circle cx="${x}" cy="-90" r="5" fill="url(#vglow)"/>`).join('')}</g>
+   ${[0,1,2,3].map(k=>`<circle cx="${8+k*(qx/4)}" cy="${wl-10}" r="6" fill="url(#vglow)"/>`).join('')}`;
+  // destination: lighthouse with a beam
+  const ls=Math.min(1,Math.max(.62,W/1100)),lx=x1+18*ls;
+  const light=`<path d="M${lx} ${wl-62*ls} L${W+40} ${wl-110*ls} L${W+40} ${wl-30*ls} Z" fill="url(#vbeam)"/>
+   <path d="M${lx-14*ls} ${wl+4} L${lx+14*ls} ${wl+4} L${lx+10*ls} ${wl-2} L${lx-10*ls} ${wl-2} Z" fill="#1b2b34"/>
+   <g transform="translate(${lx} ${wl-2}) scale(${ls})"><path d="M-8 0 L-5 -52 L5 -52 L8 0 Z" fill="#eef2f4"/><path d="M-7.3 -12 L7.3 -12 L6.6 -22 L-6.6 -22 Z M-6 -32 L6 -32 L5.4 -42 L-5.4 -42 Z" fill="#c8322b"/><rect x="-7" y="-55" width="14" height="3" fill="#2b3a46"/><rect x="-5" y="-63" width="10" height="8" fill="#ffe08a"/><circle cy="-59" r="13" fill="url(#vglow)"/><path d="M-6 -63 L0 -69 L6 -63 Z" fill="#c8322b"/></g>`;
+  svg.innerHTML=`<defs><linearGradient id="vsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040f0b"/><stop offset="1" stop-color="#103528"/></linearGradient><linearGradient id="vsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2d42"/><stop offset="1" stop-color="#03111a"/></linearGradient><radialGradient id="vglow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><linearGradient id="vbeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".5"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></linearGradient></defs>
+  <rect width="${W}" height="${hz}" fill="url(#vsky)"/>${stars}
+  <circle cx="${Math.round(W*.62)}" cy="${Math.round(hz*.36)}" r="${Math.round(H*.055)}" fill="#f3ecd2" opacity=".85"/>
+  <path d="M0 ${hz} L${W*.2} ${hz-10} L${W*.32} ${hz-4} L${W*.46} ${hz-13} L${W*.58} ${hz} Z" fill="#0a1f17"/>
+  <rect y="${hz}" width="${W}" height="${H-hz}" fill="url(#vsea)"/>${waves}
+  ${light}
+  <line x1="${x0}" y1="${tr}" x2="${te}" y2="${tr}" stroke="#fff" stroke-opacity=".32" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <rect id="vtrail" x="${x0}" y="${tr-1.5}" height="3" rx="1.5" fill="#18b85a" style="width:0px"/>
+  ${buoys}
+  ${yard}
+  <g id="vship"><g transform="scale(${G.sc})">${shipSVG()}</g></g>`;
+  setVoyage(VP,true);
+};
+const setVoyage=(p,instant)=>{
+  VP=p;const g=$('vship');if(!g)return;
+  const G=geo(),x=G.a+(G.b-G.a)*p;
+  const st=$('stage');if(instant)st.classList.add('noanim');
+  g.style.transform=`translate(${x}px,${G.wl}px)`;
+  $('vtrail').style.width=Math.max(0,(G.te-G.x0)*p)+'px';
+  $('ship').querySelectorAll('.buoy').forEach(b=>{b.firstElementChild.setAttribute('opacity',p*24>=+b.dataset.q?'.4':'0')});
+  if(instant)requestAnimationFrame(()=>requestAnimationFrame(()=>st.classList.remove('noanim')));
+};
+const voyRO=new ResizeObserver(()=>voyage());voyRO.observe($('ship'));
+
+const score=()=>{
+  const v=[0,0,0,0];
+  S.ans.forEach((a,k)=>{if(a!=null)v[Q[k][1]]+=a*Q[k][2]});
+  return v.map(x=>x/6);
+};
+const typeOf=v=>v.map((x,i)=>x>=0?AX[i].pos:AX[i].neg).join('');
+// compare direction, not intensity: scale the answer vector to the average job-profile length
+const L=J.reduce((s,j)=>s+Math.hypot(...j[3]),0)/J.length;
+const ranked=v=>{const n=Math.hypot(...v)||1,u=v.map(x=>x/n*L);return J.map(j=>{const d=Math.hypot(...j[3].map((x,i)=>x-u[i]));return {j,p:Math.max(0,Math.round(100*(1-d/(2*L))))}}).sort((a,b)=>b.p-a.p)};
+
+const show=name=>{for(const n of['start','quiz','result'])$('v-'+n).hidden=n!==name;$('hero').hidden=name!=='start';$('stage').hidden=name==='start';S.view=name};
+
+const renderStart=()=>{
+  const g={};J.forEach(j=>(g[j[1]]=g[j[1]]||[]).push(j[0]));
+  $('joblist').innerHTML=J.map(j=>`<span>${j[0]}</span>`).join('');
+  show('start');
+};
+
+const renderQ=()=>{
+  const i=S.i;
+  $('qnum').textContent=`${i+1} / 24`;
+  $('qbar').style.width=(S.ans.filter(a=>a!=null).length/24*100)+'%';
+  $('qtext').textContent=Q[i][0];
+  const labels=['매우 아니다','아니다','보통이다','그렇다','매우 그렇다'];
+  $('dots').innerHTML=labels.map((l,n)=>`<button type="button" class="s${n}${S.ans[i]===n-2?' on':''}" data-v="${n-2}" aria-label="${l}" title="${l}"></button>`).join('');
+  $('back').disabled=i===0;
+  setVoyage(i/24);
+  show('quiz');
+};
+
+const answer=v=>{
+  S.ans[S.i]=v;
+  if(S.i<23){S.i++;renderQ()}else{renderResult();scrollTo({top:0,behavior:'smooth'})}
+};
+
+const renderResult=()=>{
+  const v=score(),code=typeOf(v),r=ranked(v);
+  setVoyage(1);
+  $('rcode').innerHTML=code.split('').map((c,i)=>`<span style="color:${AX[i].c}">${c}</span>`).join('');
+  $('rlegend').innerHTML=AX.map((a,i)=>{const p=v[i]>=0;return `<li><b style="color:${a.c}">${p?a.pos:a.neg}</b>${p?a.pl:a.nl} <span style="color:var(--mute)">(${p?a.pe:a.ne})</span></li>`}).join('');
+  $('rnick').textContent=NICK[code];
+  $('rdesc').textContent=AX.map((a,i)=>v[i]>=0?a.pd:a.nd).join(', ')+' 힘이 나는 사람이에요.';
+  $('meters').innerHTML=AX.map((a,i)=>{
+    const p=Math.round(50+v[i]/2*50),side=p>=50;
+    return `<div class="meter" style="--c:${a.c}"><div class="row"><span>${side?`<b>${a.pl} ${p}%</b>`:`${a.pl} ${p}%`}</span><span>${side?`${a.nl} ${100-p}%`:`<b>${a.nl} ${100-p}%</b>`}</span></div><div class="track"><i></i></div></div>`;
+  }).join('');
+  // fill grows from the centre toward the stronger side (positive pole on the left)
+  $('meters').querySelectorAll('.meter').forEach((m,i)=>{const p=50+v[i]/2*50,t=m.querySelector('i');if(p>=50){t.style.left=(100-p)+'%';t.style.right='50%'}else{t.style.left='50%';t.style.right=p+'%'}});
+  $('top3').innerHTML=r.slice(0,3).map((x,n)=>`<article class="card${n===0?' first':''}"><div class="hd"><h3>${n+1}. ${x.j[0]}</h3><span class="pct">${x.p}%</span></div><p class="tag">${x.j[1]} · 근무지 ${x.j[2]}</p><p class="one">${x.j[4]}</p><ul>${x.j[5].map(b=>`<li>${b}</li>`).join('')}</ul><p class="pf">우대: ${x.j[6]}</p><a class="ask" href="${askHref(x.j)}">이 직무, 도크토크에게 묻기 →</a></article>`).join('');
+  $('rank').innerHTML=r.map((x,n)=>`<div class="rk${n<3?' top':''}"><span>${x.j[0]}</span><span class="t"><i style="width:${x.p}%"></i></span><span class="v">${x.p}%</span></div>`).join('');
+  $('askbot').href=askHref(r[0].j);$('askbot').textContent=r[0].j[0]+' 직무, 도크토크에게 물어보기';
+  $('copy').textContent='결과 텍스트 복사';
+  show('result');
+};
+
+$('go').addEventListener('click',()=>{S.i=0;S.ans=[];renderQ();scrollTo({top:0})});
+$('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.v)});
+$('back').addEventListener('click',()=>{if(S.i>0){S.i--;renderQ()}});
+$('again').addEventListener('click',()=>{S={view:'start',i:0,ans:[]};renderStart();scrollTo({top:0,behavior:'smooth'})});
+$('copy').addEventListener('click',async()=>{
+  const v=score(),code=typeOf(v),r=ranked(v);
+  const t=`[HD현대중공업 조선사업부 직무 테스트]\n내 유형: ${code} ${NICK[code]}\n추천 직무: ${r.slice(0,3).map(x=>`${x.j[0]}(${x.p}%)`).join(', ')}`;
+  try{await navigator.clipboard.writeText(t);$('copy').textContent='복사했어요'}catch(e){$('copy').textContent='복사가 막혀 있어요'}
+});
+
+const boot=d=>{
+  if(d&&Array.isArray(d.ans)){S={view:d.view||'start',i:d.i||0,ans:d.ans}}
+  if(S.view==='quiz')renderQ();else if(S.view==='result'&&S.ans.filter(a=>a!=null).length===24)renderResult();else renderStart();
+};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
