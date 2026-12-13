@@ -626,8 +626,10 @@ const dl=x=>`<ul class="dl">${dlist(x).map(i=>`<li>${esc(i)}</li>`).join('')}</u
 const $=id=>document.getElementById(id);
 const scenes=[...document.querySelectorAll('.scene')];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// 단계별 자동 재생 시간(ms): 각 장면 애니메이션이 끝나고 약 0.5초 뒤 다음 단계로, 최소 4.5초
-const DUR=[4500,4500,7700,9300,6900,6400,8700,5950,4500,5050,8950,4500,7700];let cur=0,timer=null,typer=null,playing=false;
+// 단계별 자동 재생 시간(ms): 설명 글이 다 나온 뒤 약 3초 안팎에 다음 단계로, 최소 4.5초
+const DUR=[4700,4900,5300,6400,4900,4800,6000,4500,4500,5100,6100,4500,5300];
+// 장면 애니메이션 속도(배속): 긴 장면만 최대 1.5배로 빠르게 해서 위 시간 안에 끝나게
+const RATE=[1,1,1.5,1.5,1.45,1.35,1.5,1.35,1,1,1.5,1,1.5];let cur=0,timer=null,typer=null,playing=false;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 const RAIL=[['수주','설계'],['강재 입고','전처리'],['가공'],['소조립','판넬조립'],['선행의장','선행도장'],['P.E'],['탑재','도크'],['선실','탑재'],['진수'],['안벽'],['LNG','화물창'],['시운전'],['명명식','인도']];
@@ -654,7 +656,7 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 $('def').addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(a){e.preventDefault();jump(a.dataset.jump)}});
 
 function go(i){cur=(i+STEPS.length)%STEPS.length;const s=STEPS[cur];
- scenes.forEach((g,k)=>{g.classList.remove('on');if(k===cur){void g.getBBox();requestAnimationFrame(()=>g.classList.add('on'))}});
+ scenes.forEach((g,k)=>{g.classList.remove('on');if(k===cur){void g.getBBox();requestAnimationFrame(()=>{g.classList.add('on');const r=RATE[cur]||1;requestAnimationFrame(()=>{if(g.getAnimations)g.getAnimations({subtree:true}).forEach(an=>an.playbackRate=r)})})}});
  const pill=$('pill');pill.classList.remove('pop');void pill.offsetWidth;pill.classList.add('pop');
  $('bNum').textContent=cur+1;$('bName').textContent=s.p;
  type(s.say);
