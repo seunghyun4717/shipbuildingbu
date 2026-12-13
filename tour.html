@@ -626,7 +626,8 @@ const dl=x=>`<ul class="dl">${dlist(x).map(i=>`<li>${esc(i)}</li>`).join('')}</u
 const $=id=>document.getElementById(id);
 const scenes=[...document.querySelectorAll('.scene')];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DUR=8600;let cur=0,timer=null,typer=null,playing=false;
+// 단계별 자동 재생 시간(ms): 각 장면 애니메이션이 끝나고 약 1초 뒤 다음 단계로, 최소 5초
+const DUR=[5000,5000,8200,9800,7400,6900,9200,6500,5000,5600,9500,5000,8200];let cur=0,timer=null,typer=null,playing=false;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 const RAIL=[['수주','설계'],['강재 입고','전처리'],['가공'],['소조립','판넬조립'],['선행의장','선행도장'],['P.E'],['탑재','도크'],['선실','탑재'],['진수'],['안벽'],['LNG','화물창'],['시운전'],['명명식','인도']];
@@ -663,7 +664,7 @@ function go(i){cur=(i+STEPS.length)%STEPS.length;const s=STEPS[cur];
  $('chips').innerHTML=s.k.filter(t=>byT[t]).map(t=>`<button type="button" data-t="${esc(t)}" aria-expanded="false">${esc(t)}</button>`).join('');
  $('def').hidden=true;$('def').dataset.t='';
  document.querySelectorAll('#rail button').forEach((b,k)=>{b.classList.toggle('done',k<cur);if(k===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
- if(playing){clearTimeout(timer);timer=setTimeout(()=>{if(cur<STEPS.length-1)go(cur+1);else stop()},DUR)}}
+ if(playing){clearTimeout(timer);timer=setTimeout(()=>{if(cur<STEPS.length-1)go(cur+1);else stop()},DUR[cur]||8600)}}
 function play(){playing=true;$('play').textContent='❚❚ 일시정지';$('play').setAttribute('aria-pressed','true');go(cur===STEPS.length-1?0:cur)}
 function stop(){playing=false;clearTimeout(timer);$('play').textContent='▶ 자동 재생';$('play').setAttribute('aria-pressed','false')}
 $('play').onclick=()=>playing?stop():play();
