@@ -626,8 +626,8 @@ const dl=x=>`<ul class="dl">${dlist(x).map(i=>`<li>${esc(i)}</li>`).join('')}</u
 const $=id=>document.getElementById(id);
 const scenes=[...document.querySelectorAll('.scene')];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// 단계별 자동 재생 시간(ms): 각 장면 애니메이션이 끝나고 약 1초 뒤 다음 단계로, 최소 5초
-const DUR=[5000,5000,8200,9800,7400,6900,9200,6500,5000,5600,9500,5000,8200];let cur=0,timer=null,typer=null,playing=false;
+// 단계별 자동 재생 시간(ms): 각 장면 애니메이션이 끝나고 약 0.5초 뒤 다음 단계로, 최소 4.5초
+const DUR=[4500,4500,7700,9300,6900,6400,8700,5950,4500,5050,8950,4500,7700];let cur=0,timer=null,typer=null,playing=false;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 const RAIL=[['수주','설계'],['강재 입고','전처리'],['가공'],['소조립','판넬조립'],['선행의장','선행도장'],['P.E'],['탑재','도크'],['선실','탑재'],['진수'],['안벽'],['LNG','화물창'],['시운전'],['명명식','인도']];
