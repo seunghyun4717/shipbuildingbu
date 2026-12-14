@@ -86,6 +86,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",syst
 .story p{margin:0}
 .story .src{margin-top:12px;font-size:13px;color:var(--mute)}
 .box{padding:14px 16px;border-radius:14px;background:var(--panel);margin-bottom:12px}
+#stSub{margin:2px 0 8px;font-weight:700;color:#1f8a52;font-size:15.5px}
 .box h3{margin:0 0 6px;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px}
 .box p{font-size:15px}
 .box.pm{background:var(--tint)}
@@ -560,6 +561,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",syst
     <div>
       <span class="kicker" id="stNum"></span>
       <h2 id="stTitle"></h2>
+      <p class="sub" id="stSub" hidden></p>
       <span class="official">현장에서는 <b id="stOff"></b>라고 불러요</span>
       <p id="stText"></p>
       <p class="src" id="stSrc"></p>
@@ -660,7 +662,7 @@ function go(i){cur=(i+STEPS.length)%STEPS.length;const s=STEPS[cur];
  const pill=$('pill');pill.classList.remove('pop');void pill.offsetWidth;pill.classList.add('pop');
  $('bNum').textContent=cur+1;$('bName').textContent=s.p;
  type(s.say);
- $('stNum').textContent=(s.lng?'LNG선 특별 단계 · ':'')+`STEP ${String(cur+1).padStart(2,'0')} / ${STEPS.length}`;$('stTitle').textContent=s.p;$('stOff').textContent=s.n;$('stText').textContent=s.t;$('stSrc').textContent='출처: '+s.s;
+ $('stNum').textContent=(s.lng?'LNG선 특별 단계 · ':'')+`STEP ${String(cur+1).padStart(2,'0')} / ${STEPS.length}`;$('stTitle').textContent=s.p;$('stSub').hidden=!s.sub;$('stSub').textContent=s.sub||'';$('stOff').textContent=s.n;$('stText').textContent=s.t;$('stSrc').textContent='출처: '+s.s;
  $('deptBox').hidden=!s.dept;$('stDept').textContent=s.dept||'';$('pmBox').hidden=!s.pm;$('stPm').textContent=s.pm||'';
  $('count').textContent=`${cur+1} / ${STEPS.length} 단계`;
  $('chips').innerHTML=s.k.filter(t=>byT[t]).map(t=>`<button type="button" data-t="${esc(t)}" aria-expanded="false">${esc(t)}</button>`).join('');
